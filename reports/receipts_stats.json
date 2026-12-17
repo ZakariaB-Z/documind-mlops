@@ -1,0 +1,244 @@
+{
+  "splits": {
+    "train": {
+      "images": 8000,
+      "boxes": 244543,
+      "boxes_per_image_mean": 30.57,
+      "images_without_boxes": 0,
+      "per_class": {
+        "store_name": 8000,
+        "address": 16000,
+        "phone": 8000,
+        "date": 8000,
+        "time": 8000,
+        "receipt_number": 8000,
+        "item_name": 52181,
+        "item_qty": 52181,
+        "item_price": 52181,
+        "subtotal": 8000,
+        "tax": 8000,
+        "total": 8000,
+        "payment_method": 8000
+      },
+      "median_box_wh": {
+        "store_name": [
+          0.5021,
+          0.0391
+        ],
+        "address": [
+          0.3159,
+          0.0256
+        ],
+        "phone": [
+          0.2983,
+          0.0241
+        ],
+        "date": [
+          0.2165,
+          0.0232
+        ],
+        "time": [
+          0.1209,
+          0.0206
+        ],
+        "receipt_number": [
+          0.145,
+          0.021
+        ],
+        "item_name": [
+          0.28,
+          0.0246
+        ],
+        "item_qty": [
+          0.0288,
+          0.0176
+        ],
+        "item_price": [
+          0.1174,
+          0.0225
+        ],
+        "subtotal": [
+          0.1332,
+          0.0239
+        ],
+        "tax": [
+          0.1214,
+          0.0236
+        ],
+        "total": [
+          0.177,
+          0.0251
+        ],
+        "payment_method": [
+          0.2096,
+          0.0249
+        ]
+      }
+    },
+    "val": {
+      "images": 1000,
+      "boxes": 30590,
+      "boxes_per_image_mean": 30.59,
+      "images_without_boxes": 0,
+      "per_class": {
+        "store_name": 1000,
+        "address": 2000,
+        "phone": 1000,
+        "date": 1000,
+        "time": 1000,
+        "receipt_number": 1000,
+        "item_name": 6530,
+        "item_qty": 6530,
+        "item_price": 6530,
+        "subtotal": 1000,
+        "tax": 1000,
+        "total": 1000,
+        "payment_method": 1000
+      },
+      "median_box_wh": {
+        "store_name": [
+          0.5014,
+          0.0392
+        ],
+        "address": [
+          0.3121,
+          0.0257
+        ],
+        "phone": [
+          0.2957,
+          0.0242
+        ],
+        "date": [
+          0.2148,
+          0.0232
+        ],
+        "time": [
+          0.1196,
+          0.0205
+        ],
+        "receipt_number": [
+          0.1444,
+          0.0209
+        ],
+        "item_name": [
+          0.2801,
+          0.0247
+        ],
+        "item_qty": [
+          0.0288,
+          0.0177
+        ],
+        "item_price": [
+          0.1167,
+          0.0226
+        ],
+        "subtotal": [
+          0.132,
+          0.0238
+        ],
+        "tax": [
+          0.121,
+          0.0235
+        ],
+        "total": [
+          0.1756,
+          0.0251
+        ],
+        "payment_method": [
+          0.2073,
+          0.025
+        ]
+      }
+    },
+    "test": {
+      "images": 1000,
+      "boxes": 30755,
+      "boxes_per_image_mean": 30.75,
+      "images_without_boxes": 0,
+      "per_class": {
+        "store_name": 1000,
+        "address": 2000,
+        "phone": 1000,
+        "date": 1000,
+        "time": 1000,
+        "receipt_number": 1000,
+        "item_name": 6585,
+        "item_qty": 6585,
+        "item_price": 6585,
+        "subtotal": 1000,
+        "tax": 1000,
+        "total": 1000,
+        "payment_method": 1000
+      },
+      "median_box_wh": {
+        "store_name": [
+          0.5027,
+          0.0391
+        ],
+        "address": [
+          0.3133,
+          0.0256
+        ],
+        "phone": [
+          0.2969,
+          0.0242
+        ],
+        "date": [
+          0.2148,
+          0.0232
+        ],
+        "time": [
+          0.1193,
+          0.0206
+        ],
+        "receipt_number": [
+          0.1432,
+          0.021
+        ],
+        "item_name": [
+          0.2801,
+          0.0247
+        ],
+        "item_qty": [
+          0.0288,
+          0.0177
+        ],
+        "item_price": [
+          0.1175,
+          0.0226
+        ],
+        "subtotal": [
+          0.1326,
+          0.0239
+        ],
+        "tax": [
+          0.1207,
+          0.0237
+        ],
+        "total": [
+          0.1762,
+          0.0253
+        ],
+        "payment_method": [
+          0.1937,
+          0.025
+        ]
+      }
+    }
+  },
+  "names": {
+    "0": "store_name",
+    "1": "address",
+    "2": "phone",
+    "3": "date",
+    "4": "time",
+    "5": "receipt_number",
+    "6": "item_name",
+    "7": "item_qty",
+    "8": "item_price",
+    "9": "subtotal",
+    "10": "tax",
+    "11": "total",
+    "12": "payment_method"
+  }
+}

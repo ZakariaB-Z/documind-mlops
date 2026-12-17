@@ -1,0 +1,24 @@
+paths:
+  data_dir: data
+  models_dir: models
+  reports_dir: reports
+  pretrained_yolo: yolo11s.pt
+
+ocr:
+  lang: eng+fra
+  psm: 6
+  upscale: true
+  text_px: 24
+  reconstruct: auto
+  pretrained_ocr: "on"
+  reconstruct_ocr_model: microsoft/trocr-base-printed
+  handwriting: auto
+  handwriting_model: microsoft/trocr-base-handwritten
+
+api:
+  max_upload_mb: 20
+  pdf_dpi: 200
+  default_api_url: http://127.0.0.1:8000
+
+database:
+  url: postgresql://documind:documind@localhost:5432/documind

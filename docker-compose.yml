@@ -1,0 +1,166 @@
+# DocuMind AI full-stack Compose definition:
+#   Core stack:         docker compose up -d --build
+#   With n8n automation: docker compose --profile automation up -d --build
+#   With MLflow & Prom: docker compose --profile observability up -d --build
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: documind-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-documind}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-documind}
+      POSTGRES_DB: ${POSTGRES_DB:-documind}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - documind-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-documind} -d ${POSTGRES_DB:-documind}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      default:
+        aliases:
+          - db
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: documind-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      TESSERACT_CMD: /usr/bin/tesseract
+      OCR_LANG: ${OCR_LANG:-eng+fra}
+      OCR_PSM: ${OCR_PSM:-6}
+      DOCUMIND_HANDWRITING: ${DOCUMIND_HANDWRITING:-off}
+      DOCUMIND_RECONSTRUCT: ${DOCUMIND_RECONSTRUCT:-auto}
+      DOCUMIND_PRETRAINED_OCR: ${DOCUMIND_PRETRAINED_OCR:-off}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-20}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-documind}:${POSTGRES_PASSWORD:-documind}@postgres:5432/${POSTGRES_DB:-documind}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - ./models:/app/models:ro
+      - ./data/scans:/app/data/scans
+      - ./data/monitoring:/app/data/monitoring
+      - ./reports:/app/reports
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    container_name: documind-ui
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      DOCUMIND_API_URL: http://api:8000
+    ports:
+      - "${UI_PORT:-8501}:8501"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+
+  mlflow:
+    profiles: ["mlops", "observability"]
+    image: ghcr.io/mlflow/mlflow:v3.18.0
+    container_name: documind-mlflow
+    restart: unless-stopped
+    command:
+      - mlflow
+      - server
+      - --backend-store-uri
+      - sqlite:////mlflow/mlflow.db
+      - --default-artifact-root
+      - /mlflow/mlruns
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+    ports:
+      - "${MLFLOW_PORT:-5000}:5000"
+    volumes:
+      - ./mlruns:/mlflow/mlruns
+      - documind-mlflow:/mlflow
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+
+  prometheus:
+    profiles: ["monitoring", "observability"]
+    image: prom/prometheus:v2.54.1
+    container_name: documind-prometheus
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - ./config/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - documind-prometheus:/prometheus
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:9090/-/healthy"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  n8n:
+    profiles: ["automation", "observability"]
+    image: docker.n8n.io/n8nio/n8n:1.80.3
+    container_name: documind-n8n
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      N8N_HOST: 0.0.0.0
+      N8N_PORT: 5678
+      N8N_PROTOCOL: http
+      WEBHOOK_URL: http://localhost:${N8N_PORT:-5678}/
+      GENERIC_TIMEZONE: ${TZ:-Africa/Casablanca}
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:-documind-local-dev-key}
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      DOCUMIND_API_URL: http://api:8000
+      DOCUMIND_UI_URL: http://localhost:${UI_PORT:-8501}
+      DOCUMIND_ALERT_WEBHOOK_URL: ${DOCUMIND_ALERT_WEBHOOK_URL:-}
+      DOCUMIND_SERVICE_EMAIL: ${DOCUMIND_SERVICE_EMAIL:-}
+      DOCUMIND_SERVICE_PASSWORD: ${DOCUMIND_SERVICE_PASSWORD:-}
+    ports:
+      - "${N8N_PORT:-5678}:5678"
+    volumes:
+      - documind-n8n:/home/node/.n8n
+      - ./n8n/workflows:/workflows:ro
+      - ./data/exports:/data/exports
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1:5678/healthz || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+volumes:
+  documind-pgdata:
+  documind-mlflow:
+  documind-prometheus:
+  documind-n8n:

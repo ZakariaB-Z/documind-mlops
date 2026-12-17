@@ -1,0 +1,340 @@
+{
+  "splits": {
+    "train": {
+      "images": 8000,
+      "boxes": 170595,
+      "boxes_per_image_mean": 21.32,
+      "images_without_boxes": 0,
+      "per_class": {
+        "title": 8000,
+        "contract_number": 8000,
+        "contract_date": 8000,
+        "lender_name": 16000,
+        "borrower_name": 8000,
+        "borrower_id": 8000,
+        "borrower_address": 9538,
+        "amount": 11931,
+        "amount_words": 9375,
+        "interest_rate": 8000,
+        "duration": 8000,
+        "monthly_payment": 11146,
+        "first_payment_date": 8000,
+        "iban": 9760,
+        "place": 8000,
+        "signing_date": 8000,
+        "signature_lender": 8000,
+        "signature_borrower": 8000,
+        "stamp": 6845
+      },
+      "median_box_wh": {
+        "title": [
+          0.391,
+          0.0218
+        ],
+        "contract_number": [
+          0.1237,
+          0.0128
+        ],
+        "contract_date": [
+          0.0964,
+          0.0133
+        ],
+        "lender_name": [
+          0.1901,
+          0.0177
+        ],
+        "borrower_name": [
+          0.1201,
+          0.0125
+        ],
+        "borrower_id": [
+          0.069,
+          0.0117
+        ],
+        "borrower_address": [
+          0.2517,
+          0.0157
+        ],
+        "amount": [
+          0.094,
+          0.0132
+        ],
+        "amount_words": [
+          0.3014,
+          0.0157
+        ],
+        "interest_rate": [
+          0.0558,
+          0.0133
+        ],
+        "duration": [
+          0.0565,
+          0.0114
+        ],
+        "monthly_payment": [
+          0.087,
+          0.0132
+        ],
+        "first_payment_date": [
+          0.0991,
+          0.0134
+        ],
+        "iban": [
+          0.2912,
+          0.0133
+        ],
+        "place": [
+          0.0553,
+          0.0125
+        ],
+        "signing_date": [
+          0.0987,
+          0.0134
+        ],
+        "signature_lender": [
+          0.3338,
+          0.0501
+        ],
+        "signature_borrower": [
+          0.334,
+          0.0502
+        ],
+        "stamp": [
+          0.1105,
+          0.0789
+        ]
+      }
+    },
+    "val": {
+      "images": 1000,
+      "boxes": 21331,
+      "boxes_per_image_mean": 21.33,
+      "images_without_boxes": 0,
+      "per_class": {
+        "title": 1000,
+        "contract_number": 1000,
+        "contract_date": 1000,
+        "lender_name": 2000,
+        "borrower_name": 1000,
+        "borrower_id": 1000,
+        "borrower_address": 1208,
+        "amount": 1482,
+        "amount_words": 1176,
+        "interest_rate": 1000,
+        "duration": 1000,
+        "monthly_payment": 1396,
+        "first_payment_date": 1000,
+        "iban": 1216,
+        "place": 1000,
+        "signing_date": 1000,
+        "signature_lender": 1000,
+        "signature_borrower": 1000,
+        "stamp": 853
+      },
+      "median_box_wh": {
+        "title": [
+          0.392,
+          0.022
+        ],
+        "contract_number": [
+          0.1236,
+          0.0127
+        ],
+        "contract_date": [
+          0.0959,
+          0.0135
+        ],
+        "lender_name": [
+          0.1897,
+          0.0177
+        ],
+        "borrower_name": [
+          0.1209,
+          0.0126
+        ],
+        "borrower_id": [
+          0.0689,
+          0.0117
+        ],
+        "borrower_address": [
+          0.2485,
+          0.0156
+        ],
+        "amount": [
+          0.0916,
+          0.0132
+        ],
+        "amount_words": [
+          0.2933,
+          0.0157
+        ],
+        "interest_rate": [
+          0.0556,
+          0.0133
+        ],
+        "duration": [
+          0.0559,
+          0.0114
+        ],
+        "monthly_payment": [
+          0.0861,
+          0.0132
+        ],
+        "first_payment_date": [
+          0.0996,
+          0.0134
+        ],
+        "iban": [
+          0.2891,
+          0.0132
+        ],
+        "place": [
+          0.0552,
+          0.0124
+        ],
+        "signing_date": [
+          0.0983,
+          0.0135
+        ],
+        "signature_lender": [
+          0.3331,
+          0.0506
+        ],
+        "signature_borrower": [
+          0.3324,
+          0.0507
+        ],
+        "stamp": [
+          0.1102,
+          0.0789
+        ]
+      }
+    },
+    "test": {
+      "images": 1000,
+      "boxes": 21337,
+      "boxes_per_image_mean": 21.34,
+      "images_without_boxes": 0,
+      "per_class": {
+        "title": 1000,
+        "contract_number": 1000,
+        "contract_date": 1000,
+        "lender_name": 2000,
+        "borrower_name": 1000,
+        "borrower_id": 1000,
+        "borrower_address": 1202,
+        "amount": 1458,
+        "amount_words": 1188,
+        "interest_rate": 1000,
+        "duration": 1000,
+        "monthly_payment": 1387,
+        "first_payment_date": 1000,
+        "iban": 1233,
+        "place": 1000,
+        "signing_date": 1000,
+        "signature_lender": 1000,
+        "signature_borrower": 1000,
+        "stamp": 869
+      },
+      "median_box_wh": {
+        "title": [
+          0.3945,
+          0.0221
+        ],
+        "contract_number": [
+          0.1233,
+          0.0129
+        ],
+        "contract_date": [
+          0.0963,
+          0.0134
+        ],
+        "lender_name": [
+          0.1907,
+          0.0178
+        ],
+        "borrower_name": [
+          0.1192,
+          0.0125
+        ],
+        "borrower_id": [
+          0.0689,
+          0.0117
+        ],
+        "borrower_address": [
+          0.2509,
+          0.0158
+        ],
+        "amount": [
+          0.0979,
+          0.0132
+        ],
+        "amount_words": [
+          0.2985,
+          0.0156
+        ],
+        "interest_rate": [
+          0.0558,
+          0.0133
+        ],
+        "duration": [
+          0.0557,
+          0.0114
+        ],
+        "monthly_payment": [
+          0.0873,
+          0.0133
+        ],
+        "first_payment_date": [
+          0.0995,
+          0.0133
+        ],
+        "iban": [
+          0.2895,
+          0.0134
+        ],
+        "place": [
+          0.0556,
+          0.0124
+        ],
+        "signing_date": [
+          0.099,
+          0.0134
+        ],
+        "signature_lender": [
+          0.3355,
+          0.0503
+        ],
+        "signature_borrower": [
+          0.3333,
+          0.0498
+        ],
+        "stamp": [
+          0.1103,
+          0.0788
+        ]
+      }
+    }
+  },
+  "names": {
+    "0": "title",
+    "1": "contract_number",
+    "2": "contract_date",
+    "3": "lender_name",
+    "4": "borrower_name",
+    "5": "borrower_id",
+    "6": "borrower_address",
+    "7": "amount",
+    "8": "amount_words",
+    "9": "interest_rate",
+    "10": "duration",
+    "11": "monthly_payment",
+    "12": "first_payment_date",
+    "13": "iban",
+    "14": "place",
+    "15": "signing_date",
+    "16": "signature_lender",
+    "17": "signature_borrower",
+    "18": "stamp"
+  }
+}

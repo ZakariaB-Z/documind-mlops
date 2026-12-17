@@ -1,0 +1,347 @@
+{
+  "name": "DocuMind 04 - Validated Dataset Export & Retraining Prep",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "04-documind-dataset-export-v1",
+  "tags": [
+    {
+      "name": "documind"
+    },
+    {
+      "name": "mlops"
+    },
+    {
+      "name": "dataset"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "w4-note-1",
+      "name": "Retraining Prep Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [140, 80],
+      "parameters": {
+        "content": "## DocuMind 04: Validated Dataset Export (MLOps Loop)\n1. Runs weekly (Sunday 02:00) or manually\n2. Logs in via `POST /auth/login` and checks `GET /review/counts`\n3. If `validated >= 10`, downloads `GET /dataset/export` (`documind_dataset.zip`)\n4. Saves snapshot under `/data/exports/retraining_snapshots/` & notifies ML team (human-approved retraining only)",
+        "height": 200,
+        "width": 540,
+        "color": 3
+      }
+    },
+    {
+      "id": "w4-schedule",
+      "name": "Weekly Sunday 02h00 Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [180, 320],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 2 * * 0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "w4-manual",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [180, 480],
+      "parameters": {}
+    },
+    {
+      "id": "w4-login",
+      "name": "Authenticate Service Account",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 400],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.DOCUMIND_API_URL || 'http://api:8000') + '/auth/login' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ email: $env.DOCUMIND_SERVICE_EMAIL || '', password: $env.DOCUMIND_SERVICE_PASSWORD || '' }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      }
+    },
+    {
+      "id": "w4-counts",
+      "name": "Check Validated Review Counts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, 400],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ ($env.DOCUMIND_API_URL || 'http://api:8000') + '/review/counts' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $json.token }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 10000
+        }
+      }
+    },
+    {
+      "id": "w4-if-enough",
+      "name": "Enough Validated Scans?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [920, 400],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-validated-gte-10",
+              "leftValue": "={{ Number($json.validated || 0) }}",
+              "rightValue": 10,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "w4-export-zip",
+      "name": "Export Validated Dataset ZIP",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1160, 320],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ ($env.DOCUMIND_API_URL || 'http://api:8000') + '/dataset/export' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $('Authenticate Service Account').item.json.token }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          },
+          "timeout": 120000
+        }
+      }
+    },
+    {
+      "id": "w4-write-zip",
+      "name": "Write Dataset Snapshot ZIP",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [1400, 320],
+      "parameters": {
+        "operation": "write",
+        "fileName": "={{ '/data/exports/retraining_snapshots/documind_dataset_' + new Date().toISOString().slice(0, 10) + '.zip' }}",
+        "dataPropertyName": "data",
+        "options": {
+          "createMissingDirectories": true
+        }
+      }
+    },
+    {
+      "id": "w4-handoff",
+      "name": "Prepare Retraining Handoff Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1640, 320],
+      "parameters": {
+        "jsCode": "const counts = $('Check Validated Review Counts').item.json || {};\nconst dateStr = new Date().toISOString().slice(0, 10);\nreturn [\n  {\n    json: {\n      event: 'documind_dataset_snapshot_ready',\n      snapshot_path: `/data/exports/retraining_snapshots/documind_dataset_${dateStr}.zip`,\n      validated_count: Number(counts.validated || 0),\n      auto_count: Number(counts.auto || 0),\n      pending_count: Number(counts.pending || 0),\n      next_step: 'Review exported dataset, run prepare_* / train_* manually if approved, then verify with register_models.py',\n      created_at: new Date().toISOString()\n    }\n  }\n];"
+      }
+    },
+    {
+      "id": "w4-if-webhook",
+      "name": "Alert Webhook Configured?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1880, 320],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-webhook-set-4",
+              "leftValue": "={{ $env.DOCUMIND_ALERT_WEBHOOK_URL || '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "w4-send-webhook",
+      "name": "Notify ML Team Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2120, 260],
+      "continueOnFail": true,
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.DOCUMIND_ALERT_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Prepare Retraining Handoff Summary').item.json) }}",
+        "options": {
+          "timeout": 10000
+        }
+      }
+    },
+    {
+      "id": "w4-noop",
+      "name": "Threshold Not Met - Skip Export",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [1160, 500],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Weekly Sunday 02h00 Schedule": {
+      "main": [
+        [
+          {
+            "node": "Authenticate Service Account",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Authenticate Service Account",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authenticate Service Account": {
+      "main": [
+        [
+          {
+            "node": "Check Validated Review Counts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Validated Review Counts": {
+      "main": [
+        [
+          {
+            "node": "Enough Validated Scans?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enough Validated Scans?": {
+      "main": [
+        [
+          {
+            "node": "Export Validated Dataset ZIP",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Threshold Not Met - Skip Export",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Export Validated Dataset ZIP": {
+      "main": [
+        [
+          {
+            "node": "Write Dataset Snapshot ZIP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Dataset Snapshot ZIP": {
+      "main": [
+        [
+          {
+            "node": "Prepare Retraining Handoff Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Retraining Handoff Summary": {
+      "main": [
+        [
+          {
+            "node": "Alert Webhook Configured?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert Webhook Configured?": {
+      "main": [
+        [
+          {
+            "node": "Notify ML Team Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  }
+}

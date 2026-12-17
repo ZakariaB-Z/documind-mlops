@@ -1,0 +1,8 @@
+Prepared 10000 pictures in 64s -> data/processed/invoices_yolo
+
+train   6400 pictures   74398 boxes (11.62 per picture)  {'AMOUNT_DUE': 799, 'BUYER': 5400, 'CONDITIONS': 1200, 'DATE': 6200, 'DISCOUNT': 1800, 'DUE_DATE': 3999, 'GST': 800, 'GSTIN': 1200, 'GSTIN_BUYER': 600, 'GSTIN_SELLER': 1000, 'LOGO': 6400, 'NOTE': 3600, 'NUMBER': 5800, 'PAYMENT_DETAILS': 1200, 'PO_NUMBER': 1200, 'SELLER_ADDRESS': 5400, 'SELLER_EMAIL': 2600, 'SELLER_NAME': 4200, 'SELLER_SITE': 800, 'SEND_TO': 1200, 'SUB_TOTAL': 4400, 'TAX': 2600, 'TITLE': 4400, 'TOTAL': 4800, 'TOTAL_WORDS': 2800}
+val     1600 pictures   17397 boxes (10.87 per picture)  {'BUYER': 600, 'CONDITIONS': 800, 'DATE': 1600, 'DISCOUNT': 200, 'DUE_DATE': 999, 'LOGO': 1600, 'NOTE': 600, 'NUMBER': 1400, 'PAYMENT_DETAILS': 800, 'SELLER_ADDRESS': 1400, 'SELLER_EMAIL': 600, 'SELLER_NAME': 1000, 'SELLER_SITE': 200, 'SEND_TO': 400, 'SUB_TOTAL': 1198, 'TAX': 600, 'TITLE': 1600, 'TOTAL': 1200, 'TOTAL_WORDS': 600}
+test    2000 pictures   22799 boxes (11.4 per picture)  {'BUYER': 1800, 'CONDITIONS': 400, 'DATE': 2000, 'DISCOUNT': 400, 'DUE_DATE': 800, 'GST': 1200, 'GSTIN': 200, 'LOGO': 2000, 'NOTE': 1000, 'NUMBER': 1600, 'PAYMENT_DETAILS': 600, 'PO_NUMBER': 200, 'SELLER_ADDRESS': 1400, 'SELLER_EMAIL': 1200, 'SELLER_NAME': 1600, 'SELLER_SITE': 400, 'SEND_TO': 200, 'SUB_TOTAL': 1199, 'TAX': 600, 'TITLE': 1400, 'TOTAL': 2000, 'TOTAL_WORDS': 600}
+[train]   1514 x small overflow clipped   e.g. ['Template11_Instance0', 'Template11_Instance1', 'Template11_Instance10']
+[val]    400 x small overflow clipped   e.g. ['Template11_Instance0', 'Template11_Instance1', 'Template11_Instance10']
+[test]    412 x small overflow clipped   e.g. ['Template11_Instance0', 'Template11_Instance1', 'Template11_Instance10']

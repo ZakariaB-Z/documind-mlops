@@ -1,0 +1,366 @@
+{
+  "weights": "models/contracts_yolo.pt",
+  "imgsz": 1280,
+  "rows": [
+    {
+      "split": "val",
+      "class": "ALL",
+      "precision": 0.9999024330489095,
+      "recall": 0.9999852189236309,
+      "mAP50": 0.9950000000000001,
+      "mAP50-95": 0.9848986639099017,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "title",
+      "precision": 0.9998473375850557,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.983888494759461,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "contract_number",
+      "precision": 0.9998332100368266,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9914487358401093,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "contract_date",
+      "precision": 0.9998420253946575,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9916800633899923,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "lender_name",
+      "precision": 0.9999226772338276,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9905738080286361,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "borrower_name",
+      "precision": 0.999855717658593,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9853841829140336,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "borrower_id",
+      "precision": 0.9998600408724758,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9933690089256677,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "borrower_address",
+      "precision": 0.9999379494020505,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9726622375507616,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "amount",
+      "precision": 0.9999263389608387,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9835331231347142,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "amount_words",
+      "precision": 1.0,
+      "recall": 0.9997191595489865,
+      "mAP50": 0.995,
+      "mAP50-95": 0.96534826047401,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "interest_rate",
+      "precision": 0.9998363534268757,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9913967642331045,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "duration",
+      "precision": 0.9998528707309061,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9868172700222761,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "monthly_payment",
+      "precision": 0.9999189801337532,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9781874702862623,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "first_payment_date",
+      "precision": 0.9998564294198057,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9855565783973722,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "iban",
+      "precision": 0.9999571250758952,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9719542209547724,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "place",
+      "precision": 1.0,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.97563775604064,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "signing_date",
+      "precision": 1.0,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9830607122790568,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "signature_lender",
+      "precision": 0.9998645753104167,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9926586011507622,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "signature_borrower",
+      "precision": 0.9998345966872992,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.994917325906501,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "stamp",
+      "precision": 1.0,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9949999999999999,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "ALL",
+      "precision": 0.9998999370343451,
+      "recall": 0.9999556973241184,
+      "mAP50": 0.9950000000000001,
+      "mAP50-95": 0.985561799072434,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "title",
+      "precision": 0.9998949119482919,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9853999651535709,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "contract_number",
+      "precision": 0.9998849146916875,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9920031330638605,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "contract_date",
+      "precision": 0.9999327086396688,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9932524099895798,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "lender_name",
+      "precision": 0.9999439027251678,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9922564941554904,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "borrower_name",
+      "precision": 0.9998929740347876,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9858466413181299,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "borrower_id",
+      "precision": 0.9999127511746577,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.99302221715457,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "borrower_address",
+      "precision": 0.9999713605877201,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9758225747555421,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "amount",
+      "precision": 0.9999548418908074,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9850759883026038,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "amount_words",
+      "precision": 0.999473976259917,
+      "recall": 0.9991582491582491,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9685505573078373,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "interest_rate",
+      "precision": 0.9998773788285396,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9907053582268915,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "duration",
+      "precision": 0.999891628034514,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9881885643493551,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "monthly_payment",
+      "precision": 0.9999563727516062,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.978329109877212,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "first_payment_date",
+      "precision": 0.9999013348581569,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9858896547655274,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "iban",
+      "precision": 0.9999462261434687,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9744933095389176,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "place",
+      "precision": 1.0,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.975030985028484,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "signing_date",
+      "precision": 0.9998896021396935,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9806172930736512,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "signature_lender",
+      "precision": 0.9998939621656314,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9912936226343876,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "signature_borrower",
+      "precision": 0.9998799567782422,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9948963036806342,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "stamp",
+      "precision": 1.0,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9949999999999999,
+      "found_rate": 1.0
+    }
+  ]
+}

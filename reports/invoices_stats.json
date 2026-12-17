@@ -1,0 +1,391 @@
+{
+  "splits": {
+    "train": {
+      "images": 6400,
+      "boxes": 74398,
+      "boxes_per_image_mean": 11.62,
+      "images_without_boxes": 0,
+      "per_class": {
+        "AMOUNT_DUE": 799,
+        "BUYER": 5400,
+        "CONDITIONS": 1200,
+        "DATE": 6200,
+        "DISCOUNT": 1800,
+        "DUE_DATE": 3999,
+        "GST": 800,
+        "GSTIN": 1200,
+        "GSTIN_BUYER": 600,
+        "GSTIN_SELLER": 1000,
+        "LOGO": 6400,
+        "NOTE": 3600,
+        "NUMBER": 5800,
+        "PAYMENT_DETAILS": 1200,
+        "PO_NUMBER": 1200,
+        "SELLER_ADDRESS": 5400,
+        "SELLER_EMAIL": 2600,
+        "SELLER_NAME": 4200,
+        "SELLER_SITE": 800,
+        "SEND_TO": 1200,
+        "SUB_TOTAL": 4400,
+        "TAX": 2600,
+        "TITLE": 4400,
+        "TOTAL": 4800,
+        "TOTAL_WORDS": 2800
+      },
+      "median_box_wh": {
+        "AMOUNT_DUE": [
+          0.3376,
+          0.0178
+        ],
+        "BUYER": [
+          0.3115,
+          0.0999
+        ],
+        "CONDITIONS": [
+          0.5063,
+          0.0547
+        ],
+        "DATE": [
+          0.2298,
+          0.0143
+        ],
+        "DISCOUNT": [
+          0.2757,
+          0.0143
+        ],
+        "DUE_DATE": [
+          0.2219,
+          0.0143
+        ],
+        "GST": [
+          0.1693,
+          0.0143
+        ],
+        "GSTIN": [
+          0.2511,
+          0.0143
+        ],
+        "GSTIN_BUYER": [
+          0.2645,
+          0.0143
+        ],
+        "GSTIN_SELLER": [
+          0.2657,
+          0.0143
+        ],
+        "LOGO": [
+          0.1513,
+          0.107
+        ],
+        "NOTE": [
+          0.3385,
+          0.0143
+        ],
+        "NUMBER": [
+          0.2354,
+          0.0143
+        ],
+        "PAYMENT_DETAILS": [
+          0.3856,
+          0.0656
+        ],
+        "PO_NUMBER": [
+          0.1336,
+          0.0131
+        ],
+        "SELLER_ADDRESS": [
+          0.3284,
+          0.0314
+        ],
+        "SELLER_EMAIL": [
+          0.2976,
+          0.0143
+        ],
+        "SELLER_NAME": [
+          0.1899,
+          0.0143
+        ],
+        "SELLER_SITE": [
+          0.2756,
+          0.0143
+        ],
+        "SEND_TO": [
+          0.2913,
+          0.1073
+        ],
+        "SUB_TOTAL": [
+          0.2544,
+          0.0143
+        ],
+        "TAX": [
+          0.2802,
+          0.0143
+        ],
+        "TITLE": [
+          0.1933,
+          0.0214
+        ],
+        "TOTAL": [
+          0.195,
+          0.0143
+        ],
+        "TOTAL_WORDS": [
+          0.3732,
+          0.0314
+        ]
+      }
+    },
+    "val": {
+      "images": 1600,
+      "boxes": 17397,
+      "boxes_per_image_mean": 10.87,
+      "images_without_boxes": 0,
+      "per_class": {
+        "BUYER": 600,
+        "CONDITIONS": 800,
+        "DATE": 1600,
+        "DISCOUNT": 200,
+        "DUE_DATE": 999,
+        "LOGO": 1600,
+        "NOTE": 600,
+        "NUMBER": 1400,
+        "PAYMENT_DETAILS": 800,
+        "SELLER_ADDRESS": 1400,
+        "SELLER_EMAIL": 600,
+        "SELLER_NAME": 1000,
+        "SELLER_SITE": 200,
+        "SEND_TO": 400,
+        "SUB_TOTAL": 1198,
+        "TAX": 600,
+        "TITLE": 1600,
+        "TOTAL": 1200,
+        "TOTAL_WORDS": 600
+      },
+      "median_box_wh": {
+        "BUYER": [
+          0.3005,
+          0.1073
+        ],
+        "CONDITIONS": [
+          0.5063,
+          0.0547
+        ],
+        "DATE": [
+          0.2298,
+          0.0143
+        ],
+        "DISCOUNT": [
+          0.2757,
+          0.0143
+        ],
+        "DUE_DATE": [
+          0.2219,
+          0.0143
+        ],
+        "LOGO": [
+          0.1513,
+          0.107
+        ],
+        "NOTE": [
+          0.3385,
+          0.0143
+        ],
+        "NUMBER": [
+          0.2354,
+          0.0143
+        ],
+        "PAYMENT_DETAILS": [
+          0.3755,
+          0.0656
+        ],
+        "SELLER_ADDRESS": [
+          0.3194,
+          0.0314
+        ],
+        "SELLER_EMAIL": [
+          0.2976,
+          0.0143
+        ],
+        "SELLER_NAME": [
+          0.1345,
+          0.0143
+        ],
+        "SELLER_SITE": [
+          0.3361,
+          0.0143
+        ],
+        "SEND_TO": [
+          0.2911,
+          0.1073
+        ],
+        "SUB_TOTAL": [
+          0.2544,
+          0.0143
+        ],
+        "TAX": [
+          0.2802,
+          0.0143
+        ],
+        "TITLE": [
+          0.1933,
+          0.0214
+        ],
+        "TOTAL": [
+          0.195,
+          0.0143
+        ],
+        "TOTAL_WORDS": [
+          0.3715,
+          0.0314
+        ]
+      }
+    },
+    "test": {
+      "images": 2000,
+      "boxes": 22799,
+      "boxes_per_image_mean": 11.4,
+      "images_without_boxes": 0,
+      "per_class": {
+        "BUYER": 1800,
+        "CONDITIONS": 400,
+        "DATE": 2000,
+        "DISCOUNT": 400,
+        "DUE_DATE": 800,
+        "GST": 1200,
+        "GSTIN": 200,
+        "LOGO": 2000,
+        "NOTE": 1000,
+        "NUMBER": 1600,
+        "PAYMENT_DETAILS": 600,
+        "PO_NUMBER": 200,
+        "SELLER_ADDRESS": 1400,
+        "SELLER_EMAIL": 1200,
+        "SELLER_NAME": 1600,
+        "SELLER_SITE": 400,
+        "SEND_TO": 200,
+        "SUB_TOTAL": 1199,
+        "TAX": 600,
+        "TITLE": 1400,
+        "TOTAL": 2000,
+        "TOTAL_WORDS": 600
+      },
+      "median_box_wh": {
+        "BUYER": [
+          0.316,
+          0.0999
+        ],
+        "CONDITIONS": [
+          0.5063,
+          0.0547
+        ],
+        "DATE": [
+          0.1726,
+          0.0143
+        ],
+        "DISCOUNT": [
+          0.2757,
+          0.0143
+        ],
+        "DUE_DATE": [
+          0.2219,
+          0.0143
+        ],
+        "GST": [
+          0.1693,
+          0.0143
+        ],
+        "GSTIN": [
+          0.3015,
+          0.0143
+        ],
+        "LOGO": [
+          0.1513,
+          0.107
+        ],
+        "NOTE": [
+          0.3385,
+          0.0143
+        ],
+        "NUMBER": [
+          0.2354,
+          0.0143
+        ],
+        "PAYMENT_DETAILS": [
+          0.3856,
+          0.0656
+        ],
+        "PO_NUMBER": [
+          0.1336,
+          0.0131
+        ],
+        "SELLER_ADDRESS": [
+          0.316,
+          0.0314
+        ],
+        "SELLER_EMAIL": [
+          0.306,
+          0.0143
+        ],
+        "SELLER_NAME": [
+          0.1529,
+          0.0143
+        ],
+        "SELLER_SITE": [
+          0.258,
+          0.0143
+        ],
+        "SEND_TO": [
+          0.2903,
+          0.1073
+        ],
+        "SUB_TOTAL": [
+          0.2544,
+          0.0143
+        ],
+        "TAX": [
+          0.2802,
+          0.0143
+        ],
+        "TITLE": [
+          0.1933,
+          0.0214
+        ],
+        "TOTAL": [
+          0.195,
+          0.0143
+        ],
+        "TOTAL_WORDS": [
+          0.3731,
+          0.0314
+        ]
+      }
+    }
+  },
+  "names": {
+    "0": "AMOUNT_DUE",
+    "1": "BUYER",
+    "2": "CONDITIONS",
+    "3": "DATE",
+    "4": "DISCOUNT",
+    "5": "DUE_DATE",
+    "6": "GST",
+    "7": "GSTIN",
+    "8": "GSTIN_BUYER",
+    "9": "GSTIN_SELLER",
+    "10": "LOGO",
+    "11": "NOTE",
+    "12": "NUMBER",
+    "13": "PAYMENT_DETAILS",
+    "14": "PO_NUMBER",
+    "15": "SELLER_ADDRESS",
+    "16": "SELLER_EMAIL",
+    "17": "SELLER_NAME",
+    "18": "SELLER_SITE",
+    "19": "SEND_TO",
+    "20": "SUB_TOTAL",
+    "21": "TAX",
+    "22": "TITLE",
+    "23": "TOTAL",
+    "24": "TOTAL_WORDS"
+  }
+}

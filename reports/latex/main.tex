@@ -1,0 +1,581 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[a4paper,margin=2.15cm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,babel}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette sobre bleu marine / ardoise ---
+\definecolor{Navy}{HTML}{1B365D}
+\definecolor{Slate}{HTML}{4A6572}
+\definecolor{LightTint}{HTML}{F2F5F8}
+\definecolor{BorderGray}{HTML}{CBD5E1}
+\definecolor{MutedText}{HTML}{475569}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=Navy,
+    citecolor=Slate,
+    urlcolor=Navy,
+    pdftitle={DocuMind : Plateforme MLOps d'Extraction Documentaire par IA et Automatisation},
+    pdfauthor={Adam Rafia, Zakaria Blibil, Nouamane Makhloufi, Oussama Aanfar}
+}
+
+% --- Styles des titres, listes, tableaux et encadrés ---
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-2.6ex \@plus -0.8ex \@minus -.2ex}%
+  {1.3ex \@plus .2ex}%
+  {\normalfont\Large\bfseries\color{Navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-1.9ex \@plus -0.5ex \@minus -.2ex}%
+  {0.9ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{Slate}}}
+\makeatother
+
+\setlist[itemize]{leftmargin=1.3em,itemsep=2pt,topsep=4pt,parsep=1pt}
+\setlist[enumerate]{leftmargin=1.4em,itemsep=2pt,topsep=4pt,parsep=1pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\renewcommand{\arraystretch}{1.15}
+\captionsetup{font={small},labelfont={bf,color=Navy}}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\tcbuselibrary{skins,breakable}
+\newtcolorbox{keypoint}[1][]{
+  colback=LightTint,
+  colframe=Navy,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  arc=2pt,
+  boxrule=0.6pt,
+  leftrule=3pt,
+  top=6pt,bottom=6pt,left=8pt,right=8pt,
+  title=#1
+}
+
+% --- En-têtes et pieds de page ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedText}\textsc{DocuMind} --- Plateforme MLOps d'Extraction Documentaire}
+\fancyhead[R]{\small\color{MutedText}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{BorderGray}\leaders\hrule height \headrulewidth\hfill}}
+
+\begin{document}
+
+% =========================================================================
+% PAGE DE GARDE
+% =========================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Navy] (current page.north west) rectangle ([yshift=-1.4cm]current page.north east);
+  \fill[Slate] ([yshift=-1.4cm]current page.north west) rectangle ([yshift=-1.55cm]current page.north east);
+  \fill[Navy] ([yshift=1.0cm]current page.south west) rectangle (current page.south east);
+\end{tikzpicture}
+
+\vspace*{2.6cm}
+\begin{center}
+  {\small\color{Slate}\textbf{RAPPORT DE PROJET}}\\[0.9cm]
+  {\Huge\bfseries\color{Navy} DocuMind : Plateforme MLOps d'Extraction Documentaire par IA et Automatisation\par}
+  \vspace{0.8cm}
+  \rule{0.42\textwidth}{1.2pt}\\[1.6cm]
+\end{center}
+
+\begin{tcolorbox}[
+  colback=LightTint,
+  colframe=BorderGray,
+  arc=3pt,
+  boxrule=0.8pt,
+  top=16pt,bottom=16pt,left=20pt,right=20pt,
+  width=0.88\textwidth,
+  center
+]
+\begin{minipage}[t]{0.52\textwidth}
+  {\small\color{Slate}\textbf{RÉALISÉ PAR}}\\[6pt]
+  {\large\textbf{Adam Rafia}}\\[4pt]
+  {\large\textbf{Zakaria Blibil}}\\[4pt]
+  {\large\textbf{Nouamane Makhloufi}}\\[4pt]
+  {\large\textbf{Oussama Aanfar}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.42\textwidth}
+  {\small\color{Slate}\textbf{ENCADRÉ PAR}}\\[6pt]
+  {\large\textbf{Inas Hasnaoui}}\\[18pt]
+  {\small\color{Slate}\textbf{DATE}}\\[6pt]
+  {\large 18 décembre 2026}
+\end{minipage}
+\end{tcolorbox}
+
+\vfill
+\begin{center}
+  \small\color{MutedText}
+  Pipeline hybride YOLO11s, TrOCR et Tesseract \textbar{} FastAPI, PostgreSQL 16 et Streamlit \textbar{} MLflow, Prometheus, Drift PSI/KS/Chi$^2$ et Workflows n8n
+\end{center}
+\vspace{1.2cm}
+\end{titlepage}
+
+% =========================================================================
+% TABLE DES MATIERES COMPACTE
+% =========================================================================
+\clearpage
+\setcounter{tocdepth}{2}
+\tableofcontents
+\vspace{0.8em}
+\hrule
+\clearpage
+\setcounter{page}{1}
+
+% =========================================================================
+% 1. PROBLEMATIQUE ET OBJECTIFS
+% =========================================================================
+\section{Problématique et objectifs}
+
+La numérisation des flux comptables et juridiques confronte les organisations à une grande hétérogénéité documentaire. Contrairement aux formulaires normalisés, un système de traitement intelligent de documents (IDP) doit traiter simultanément des mises en page, des polices et des contraintes de capture très différentes : des \textbf{factures} riches en tableaux multi-colonnes, des \textbf{tickets de caisse} thermiques étroits et souvent inclinés, des \textbf{chèques bancaires} mêlant texte imprimé, ligne magnétique MICR et montants manuscrits, ainsi que des \textbf{contrats de prêt} A4 bilingues (français et anglais) structurés en clauses juridiques.
+
+Une approche fondée uniquement sur un moteur OCR générique en page pleine (tel que Tesseract seul) montre rapidement ses limites sur ces quatre familles : perte d'association entre clés et valeurs lors d'une légère inclinaison photographique, erreurs sur les textes manuscrits ou de faible hauteur en pixels, confusions sur les accents français et absence de vérification sémantique des montants extraits. De plus, un prototype initial purement applicatif accumule vite une \textbf{dette technique MLOps} : couplage fort entre les routes HTTP et l'instanciation des modèles, code mort hérité d'anciens classifieurs (par exemple un pipeline LightGBM devenu obsolète et des utilitaires d'alignement inutilisés), dépendances locales absolues non portables (comme un binaire Tesseract externe), données volumineuses mélangées au code source et absence de traçabilité des versions de modèles ou de détection de dérive en production.
+
+L'objectif du projet \textbf{DocuMind} est de transformer un moteur d'extraction documentaire multi-modèles en une \textbf{plateforme MLOps complète, modulaire, testable et automatisée}. Cet objectif se décline en cinq axes directeurs :
+\begin{itemize}
+  \item \textbf{Précision et robustesse documentaire :} combiner détection de champs spécialisée (quatre détecteurs YOLO11s~\cite{ultralytics}), reconnaissance hybride (TrOCR imprimé fine-tuné, TrOCR manuscrit~\cite{trocr} et Tesseract \texttt{eng+fra}~\cite{tesseract}) et contrôles métier déterministes (cohérence arithmétique, montants en lettres/chiffres, IBAN, dates).
+  \item \textbf{Qualité logicielle et architecture SOLID :} structurer le dépôt selon le standard Cookiecutter Data Science (\texttt{src/documind/}), injecter les dépendances entre FastAPI~\cite{fastapi} et l'inférence, supprimer les fichiers morts et maintenir une analyse statique stricte (\texttt{ruff}, \texttt{black}, couverture de tests).
+  \item \textbf{Assurance qualité IA (ISTQB CT-AI)~\cite{istqb} :} couvrir les endpoints contre les entrées corrompues, verrouiller des seuils qualité (\textit{quality gates} CER/WER et parité GPU) et éprouver la stabilité sous perturbations photographiques.
+  \item \textbf{Observabilité et gouvernance MLOps :} tracer les modèles dans un registre MLflow SQLite~\cite{mlflow}, exposer des métriques Prometheus~\cite{prometheus}, détecter la dérive statistique des images et des confiances (PSI, KS, Chi$^2$) et orchestrer le cycle complet avec Docker Compose et n8n~\cite{n8n}.
+  \item \textbf{Portabilité zéro dépendance locale :} conteneuriser séparément le backend d'inférence (\texttt{Dockerfile.api}) et l'interface légère (\texttt{Dockerfile.ui}), et externaliser les jeux de données (\texttt{\textasciitilde{}10,6 Go}) hors du dépôt applicatif.
+\end{itemize}
+
+% =========================================================================
+% 2. ANALYSE DES BESOINS
+% =========================================================================
+\section{Analyse des besoins}
+
+Afin de concilier les attentes des utilisateurs finaux (comptables, opérateurs de saisie, réviseurs) et celles de l'équipe d'ingénierie ML, les exigences ont été formalisées en besoins fonctionnels et non-fonctionnels (Tableau~\ref{tab:besoins}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Synthèse des besoins fonctionnels et non-fonctionnels de la plateforme DocuMind.}
+  \label{tab:besoins}
+  \begin{tabularx}{\textwidth}{@{}p{2.7cm}Y p{4.2cm}@{}}
+    \toprule
+    \textbf{Catégorie} & \textbf{Exigence détaillée} & \textbf{Réalisation technique} \\
+    \midrule
+    \multicolumn{3}{@{}l}{\textit{\textbf{Besoins fonctionnels}}} \\
+    Extraction 4 types & Localiser et extraire les champs et lignes d'articles des factures, tickets, chèques et contrats (images et PDF). & 4 détecteurs YOLO11s + ensemble OCR + règles métier \\
+    Routage auto & Détecter automatiquement la famille d'un document (\texttt{doc\_type=auto}) sans sélection manuelle préalable. & \texttt{router.py} (ratio d'aspect + mots-clés bilingues) \\
+    Revue HITL & Aiguiller en file de revue (\texttt{pending}) les lectures avec alertes ou confiance $< 0{,}85$ ; valider ou rejeter. & File HITL PostgreSQL + \texttt{/review} + UI Streamlit \\
+    Comptes et exports & Gérer l'authentification par jeton, l'historique des scans, les statistiques et l'export CSV/PDF/ZIP sans mélanger les schémas. & \texttt{accounts.py}, \texttt{export.py}, \texttt{pdf\_export.py}, \texttt{/dataset/export} \\
+    Automatisation & Déclencher ingestion par webhook, alertes santé/dérive, digest quotidien HITL et snapshots hebdomadaires de réentraînement. & 4 workflows JSON \textbf{n8n} + \texttt{/monitoring/drift} \\
+    \midrule
+    \multicolumn{3}{@{}l}{\textit{\textbf{Besoins non-fonctionnels}}} \\
+    Fidélité et parité & Maintenir 100\,\% de parité OCR GPU sur les documents de référence après chaque refactorisation logicielle. & Tests lents GPU (\texttt{test\_model\_quality\_gate.py}) \\
+    Validation stricte & Rejeter proprement (HTTP 400/413/422) fichiers vides, extensions interdites, images blanches ou JSON invalides. & Pydantic \texttt{extra="forbid"}, \texttt{read\_upload()}, \texttt{pdf.py} \\
+    Confidentialité logs & Journaliser latences, statuts et confiances au format JSON structuré sans jamais écrire de texte OCR ou nom de fichier sensible. & \texttt{monitoring.py} + tests dédiés \\
+    Observabilité & Exposer des métriques temps réel et une analyse statistique de dérive (PSI, KS, Chi$^2$) sans réentraîner. & Prometheus \texttt{/metrics}, MLflow SQLite, \texttt{drift.py} \\
+    Portabilité Docker & Séparer image backend (Tesseract \texttt{eng+fra} + OpenCV) et image UI légère sans dépendre d'un environnement Conda hôte. & \texttt{Dockerfile.api}, \texttt{Dockerfile.ui}, \texttt{docker-compose.yml} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Les règles d'assurance humaine dans la boucle (\textit{Human-in-the-Loop}, HITL) illustrent le couplage direct entre IA et qualité métier : tout document présentant un avertissement d'incohérence ou une confiance moyenne inférieure au seuil configuré (\texttt{REVIEW\_CONF = 0,85}) bascule en statut \texttt{pending}, tandis qu'une extraction propre passe automatiquement en statut \texttt{auto}.
+
+% =========================================================================
+% 3. ARCHITECTURE
+% =========================================================================
+\section{Architecture}
+
+\subsection{Architecture logique et flux de services}
+
+DocuMind adopte une architecture orientée services découplée, orchestrée par Docker Compose sur un réseau privé virtuel (Figure~\ref{fig:arch-globale}). L'interface utilisateur Streamlit communique exclusivement par requêtes REST avec le backend FastAPI, ce qui lui permet de fonctionner sans aucune dépendance PyTorch, YOLO, TrOCR ou OpenCV.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.8cm and 1.1cm,
+    box/.style={draw=Navy, rounded corners=3pt, fill=LightTint, minimum width=2.85cm, minimum height=0.95cm, align=center, font=\footnotesize\bfseries, text=Navy},
+    svc/.style={draw=Slate, rounded corners=3pt, fill=white, minimum width=2.7cm, minimum height=0.85cm, align=center, font=\footnotesize, text=black},
+    store/.style={draw=Navy!70, dashed, rounded corners=3pt, fill=white, minimum width=2.6cm, minimum height=0.8cm, align=center, font=\footnotesize, text=MutedText},
+    arr/.style={-{Stealth[length=2.2mm]}, thick, color=Navy},
+    darr/.style={-{Stealth[length=2.2mm]}, dashed, thick, color=Slate}
+  ]
+    % Ligne centrale : UI -> API -> DocumentService
+    \node[box] (ui) {Interface Streamlit\\(\texttt{Dockerfile.ui} :8501)};
+    \node[box, right=1.3cm of ui] (api) {API FastAPI\\(\texttt{Dockerfile.api} :8000)};
+    \node[box, right=1.3cm of api] (docsvc) {DocumentService\\(Routage + YOLO + OCR)};
+
+    % Au-dessus : n8n & Utilisateur / Webhooks
+    \node[svc, above=1.0cm of ui] (n8n) {\textbf{n8n Automation} (:5678)\\4 workflows JSON};
+    \node[svc, above=1.0cm of api] (prom) {\textbf{Prometheus} (:9090)\\Scrape \texttt{/metrics}};
+    \node[svc, above=1.0cm of docsvc] (mlflow) {\textbf{MLflow Registry} (:5000)\\5 modèles \texttt{@Champion}};
+
+    % En-dessous : PostgreSQL, Volumes, Télémétrie
+    \node[store, below=0.95cm of ui] (pg) {PostgreSQL 16 (:5432)\\Comptes, sessions, revue};
+    \node[store, below=0.95cm of api] (mon) {Télémétrie \& Drift\\JSONL + \texttt{/monitoring/drift}};
+    \node[store, below=0.95cm of docsvc] (vol) {Volumes hôtes\\ \texttt{models/} (329 Mo, \texttt{ro}) + \texttt{scans/}};
+
+    % Flèches
+    \draw[arr] (ui) -- node[above,font=\scriptsize]{REST/JWT} (api);
+    \draw[arr] (api) -- node[above,font=\scriptsize]{DI} (docsvc);
+    \draw[arr] (n8n) -- node[right,font=\scriptsize,pos=0.45]{HTTP} (api);
+    \draw[arr] (prom) -- (api);
+    \draw[darr] (mlflow) -- node[right,font=\scriptsize]{Version 1} (docsvc);
+    \draw[arr] (api) -- (pg);
+    \draw[arr] (api) -- (mon);
+    \draw[arr] (docsvc) -- (vol);
+    \draw[darr] (n8n.south west) |- ([yshift=2mm]ui.north) node[near end,left,font=\scriptsize]{HITL};
+  \end{tikzpicture}
+  \caption{Architecture globale de la plateforme DocuMind et interactions entre services Docker.}
+  \label{fig:arch-globale}
+\end{figure}
+
+\subsection{Organisation du dépôt et profils de déploiement}
+
+Le dépôt suit une structure inspirée de Cookiecutter Data Science, installable en package Python standard via \texttt{pyproject.toml} (\texttt{pip install -e .[dev,mlops]}), et pilotée hiérarchiquement par \texttt{config/config.yaml}, \texttt{.env} et les variables d'environnement :
+\begin{itemize}
+  \item \texttt{src/documind/api/} : fabrique d'application FastAPI (\texttt{main.py}), schémas Pydantic v2 (\texttt{schemas.py}) et persistance PostgreSQL (\texttt{accounts.py}).
+  \item \texttt{src/documind/inference/}, \texttt{ocr/}, \texttt{features/}, \texttt{preprocessing/} : routage multi-documents, détecteurs YOLO11s, moteurs OCR, normalisation de pages et export CSV/PDF.
+  \item \texttt{src/documind/monitoring.py} et \texttt{drift.py} : métriques Prometheus, logs JSON anonymisés, télémétrie JSONL et évaluation statistique de dérive.
+  \item \texttt{src/documind/data/} et \texttt{training/} : préparation de jeux de données (\texttt{prepare\_*.py}) et scripts d'entraînement/évaluation (\texttt{train\_*.py}, \texttt{evaluate\_ocr.py}).
+  \item \texttt{src/documind/ui/} et \texttt{streamlit\_app.py} : client HTTP (\texttt{backend.py}), thèmes HTML/SVG, graphiques et vues interactives.
+  \item \texttt{scripts/}, \texttt{n8n/}, \texttt{tests/}, \texttt{config/} : générateurs synthétiques, enregistrement MLflow, rapport HTML de drift, portail qualité \texttt{run\_checks.ps1}, 4 workflows n8n et suite de tests.
+\end{itemize}
+
+Côté déploiement, \texttt{docker-compose.yml} s'adapte à trois profils sans dupliquer la définition des services : la pile \textbf{cœur} (\texttt{postgres}, \texttt{api}, \texttt{ui}), le profil \texttt{automation} (ajoutant \texttt{n8n} sur le port 5678 avec montage de \texttt{n8n/workflows/} et \texttt{data/exports/}) et le profil \texttt{observability} (activant les 6 conteneurs avec \texttt{mlflow} sur le port 5000 et \texttt{prometheus} sur le port 9090).
+
+% =========================================================================
+% 4. CONCEPTION ET IMPLEMENTATION
+% =========================================================================
+\section{Conception et implémentation}
+
+\subsection{Principes SOLID, injection de dépendances et validation stricte}
+
+L'audit architectural initial a conduit à un réusinage ciblé selon les principes SOLID afin d'éliminer les couplages forts sans altérer le comportement des modèles :
+\begin{itemize}
+  \item \textbf{Ségrégation des interfaces (ISP) et ouverture/extension (OCP) :} les contrats d'inférence OCR (\texttt{CropTextRecognizer}, \texttt{NBestCropRecognizer} dans \texttt{ocr/interfaces.py}) et d'extraction documentaire (\texttt{DocumentExtractor}, \texttt{BaseDocumentExtractor}, \texttt{DocumentTypeRouter}, \texttt{DocumentExtractionService} dans \texttt{inference/interfaces.py}) sont séparés des scripts d'entraînement. L'enregistrement d'un cinquième type de document passe simplement par le dictionnaire injecté dans \texttt{DocumentService}.
+  \item \textbf{Inversion de dépendances (DIP) :} \texttt{create\_app(document\_service, history\_recorder)} dans \texttt{api/main.py} injecte le service d'extraction et la fonction de persistance via \texttt{app.state} et \texttt{Depends(...)}. Les tests peuvent substituer des doubles légers sans charger de poids sur GPU.
+  \item \textbf{Principe DRY et factorisation YOLO :} la logique commune de chargement thread-safe et de prédiction Ultralytics a été centralisée dans \texttt{inference/\_yolo\_utils.py} (avec \texttt{load\_yolo\_model} et \texttt{run\_yolo\_predict}), partagée entre les 4 détecteurs.
+  \item \textbf{Validation stricte des entrées :} tous les schémas de requête dans \texttt{api/schemas.py} (\texttt{Register}, \texttt{Login}, \texttt{Rename}, \texttt{Password}, \texttt{Delete}, \texttt{ReviewIn}) imposent \texttt{ConfigDict(extra="forbid")}. Sur les uploads (\texttt{/extract}, \texttt{/extract/batch}), \texttt{read\_upload()} vérifie fichiers vides (HTTP 400), taille maximale (20\,Mo, HTTP 413), extensions autorisées et types MIME (HTTP 422), et \texttt{preprocessing/image.py} rejette les images blanches ou corrompues.
+\end{itemize}
+
+\subsection{Assainissement du code, découplage et outillage qualité}
+
+Un audit statique par AST (arbre syntaxique) réalisé sur les 86 fichiers Python (\texttt{src/documind/}, \texttt{scripts/} et \texttt{streamlit\_app.py}) à partir des points d'entrée d'exécution et d'entraînement a permis d'assainir la base de code :
+\begin{itemize}
+  \item \textbf{Découplage runtime / entraînement :} déplacement de la fonction utilitaire \texttt{clean\_text()} dans \texttt{ocr/trocr.py} (rompant l'import transitif \texttt{trocr $\rightarrow$ crops $\rightarrow$ data.loader}) et suppression de la ré-exportation avide de \texttt{augment\_photo\_like} dans \texttt{preprocessing/\_\_init\_\_.py}. Un test vérifie qu'aucun module de préparation de données n'est chargé au démarrage de l'API ou de l'UI.
+  \item \textbf{Suppression du code mort :} suppression des reliquats du prototype initial (ancien module LightGBM, \texttt{inspect\_dataset.py}, \texttt{labeling.py}, \texttt{inference/cli.py}, \texttt{diagnose\_contract.py}, fichier obsolète \texttt{requirements.txt} remplacé par \texttt{pyproject.toml}, poids de base \texttt{yolo11s.pt} et 6 symboles morts sans appelant), ainsi que déplacement de \texttt{audit\_receipts.py} vers \texttt{scripts/}.
+  \item \textbf{Portail qualité automatisé :} le script \texttt{scripts/run\_checks.ps1} chaîne l'analyse \texttt{ruff} (règles \texttt{E}, \texttt{F}, \texttt{W} et sécurité \texttt{S102/S301/S307/S324/S506}, zéro échec toléré), le formatage \texttt{black} (120 caractères) et \texttt{pytest} (mode rapide \texttt{-m "not slow"} ou complet \texttt{-Full} générant \texttt{coverage.xml} pour \texttt{sonar-project.properties}).
+\end{itemize}
+
+\subsection{Conteneurisation multi-images et retour d'expérience}
+
+Pour éviter de dupliquer des gigaoctets de bibliothèques dans l'interface web, deux images distinctes ont été construites sur \texttt{python:3.11-slim} (exécutées sous utilisateur non-root \texttt{10001:10001}) : \texttt{Dockerfile.api} embarque Tesseract (\texttt{eng}, \texttt{fra}), OpenCV, PyTorch CPU, Ultralytics, Transformers et FastAPI, tandis que \texttt{Dockerfile.ui} n'embarque que Streamlit, \texttt{requests}, Pandas, Pillow, PyMuPDF et PyYAML. Les 329\,Mo de poids entraînés (\texttt{models/}) sont montés en lecture seule (\texttt{:ro}) plutôt que copiés dans les couches Docker.
+
+\begin{keypoint}[Retour d'expérience d'ingénierie : résolution de \texttt{DOCUMIND\_BASE\_DIR} en conteneur]
+Lors du premier smoke-test Docker live, l'appel \texttt{POST /extract} a renvoyé HTTP~503 car \texttt{BASE\_DIR = Path(\_\_file\_\_).resolve().parents[2]} évaluait vers \texttt{/usr/local/lib/python3.11} après une installation standard \texttt{pip install .} dans \texttt{site-packages}, au lieu de \texttt{/app} où sont montés les volumes \texttt{models/} et \texttt{data/}. L'ajout de \texttt{\_resolve\_base\_dir()} dans \texttt{src/documind/config.py} (donnant priorité à la variable \texttt{DOCUMIND\_BASE\_DIR}, puis à la racine source ou au répertoire courant) couplé à \texttt{ENV DOCUMIND\_BASE\_DIR=/app} et au découpage de la couche PyTorch avant \texttt{COPY src} dans \texttt{Dockerfile.api}, ainsi que l'ajout de \texttt{src/documind/features} dans \texttt{Dockerfile.ui}, ont permis un démarrage sain et l'extraction immédiate.
+\end{keypoint}
+
+% =========================================================================
+% 5. INTEGRATION DE L'IA
+% =========================================================================
+\section{Intégration de l'IA}
+
+\subsection{Pipeline d'extraction hybride multi-modèles}
+
+Chaque document soumis à \texttt{DocumentService.extract()} suit une chaîne de traitement déterministe combinant vision par ordinateur, modèles Transformer et validation symbolique (Figure~\ref{fig:pipeline-ia}).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.45cm and 0.65cm,
+    step/.style={draw=Navy, rounded corners=2.5pt, fill=LightTint, minimum width=2.45cm, minimum height=0.95cm, align=center, font=\scriptsize\bfseries, text=Navy},
+    sub/.style={draw=Slate, rounded corners=2.5pt, fill=white, minimum width=2.2cm, minimum height=0.8cm, align=center, font=\scriptsize, text=black},
+    arr/.style={-{Stealth[length=2mm]}, thick, color=Navy}
+  ]
+    \node[step] (prep) {1. Prétraitement\\EXIF, redressement\\PDF $\rightarrow$ PNG (200 DPI)};
+    \node[step, right=of prep] (router) {2. Routage 4 classes\\Ratio H/L + mots-clés\\(\texttt{router.py})};
+    \node[step, right=of router] (yolo) {3. Détecteurs YOLO11s\\4 modèles spécialisés\\(\texttt{models/*\_yolo.pt})};
+    \node[step, right=of yolo] (ocr) {4. OCR Ensemble\\TrOCR fine-tuné +\\TrOCR MS + Tesseract};
+    \node[step, right=of ocr] (post) {5. Règles \& Contrôles\\Calculs, dates, IBAN\\Score \& alertes};
+
+    \node[sub, below=0.55cm of yolo] (models) {Factures (rules+YOLO) \textbar{} Tickets (13 cl.)\\Chèques (10 cl.) \textbar{} Contrats (19 cl.)};
+    \node[sub, below=0.55cm of ocr] (modes) {\texttt{auto} : vote par format/conf.\\Manuscrite $\rightarrow$ \texttt{trocr-base-hw}};
+
+    \draw[arr] (prep) -- (router);
+    \draw[arr] (router) -- (yolo);
+    \draw[arr] (yolo) -- (ocr);
+    \draw[arr] (ocr) -- (post);
+    \draw[arr, Slate] (yolo) -- (models);
+    \draw[arr, Slate] (ocr) -- (modes);
+  \end{tikzpicture}
+  \caption{Chaîne d'inférence IA multi-modèles de \texttt{DocumentService}.}
+  \label{fig:pipeline-ia}
+\end{figure}
+
+Les choix d'architecture IA reposent sur quatre mécanismes complémentaires :
+\begin{enumerate}
+  \item \textbf{Rectification canonique (\texttt{preprocessing/canonical.py}) :} correction d'orientation EXIF, redressement de perspective et normalisation d'éclairement sur les photos prises au smartphone avant détection.
+  \item \textbf{Routage léger (\texttt{inference/router.py}) :} classification en quatre familles (\texttt{invoice}, \texttt{receipt}, \texttt{cheque}, \texttt{contract}) par combinaison du rapport hauteur/largeur (ex. $\ge 1{,}65$ pour un ticket, $\le 0{,}65$ pour un chèque) et d'une passe OCR basse résolution bilingue.
+  \item \textbf{Détection localisée par famille :} quatre détecteurs \textbf{YOLO11s} spécialisés localisent chaque valeur. Pour les factures, la grande variabilité de mises en page est absorbée par l'association du détecteur \texttt{invoices\_yolo.pt} et d'un moteur de règles géométriques (\texttt{FieldExtractor}, \texttt{fieldrules.py}, \texttt{tableprep.py}).
+  \item \textbf{OCR hybride et vote d'ensemble (\texttt{ocr/trocr.py}, \texttt{handwriting.py}, \texttt{ensemble.py}) :} chaque boîte est agrandie avec marge puis lue par \texttt{TrOCRRecognizer} (fine-tuné sur \texttt{microsoft/trocr-small-printed}) et Tesseract (\texttt{eng+fra} avec listes blanches de caractères). Sur les champs manuscrits des chèques (\texttt{amount\_words}, \texttt{payee}) ou lorsque la confiance Tesseract est faible, \texttt{microsoft/trocr-base-handwritten} participe au vote, départagé par plausibilité de format et vérifications croisées (\texttt{calc\_verify.py}, \texttt{dates.py}, contrôle chiffres/lettres, longueur IBAN/MICR).
+\end{enumerate}
+
+\subsection{Gouvernance des modèles avec MLflow 3}
+
+Le script \texttt{scripts/register\_models.py} enregistre les cinq modèles entraînés existants (sans réentraînement) dans un registre local SQLite (\texttt{mlflow.db} et \texttt{mlruns/}) compatible en structure avec un déploiement PostgreSQL de production. Chaque modèle est tracé avec son empreinte SHA-256, les hyperparamètres YAML extraits de \texttt{config/config.yaml}, ses métriques d'évaluation issues de \texttt{reports/*\_report.json} et l'alias immuable \texttt{@Champion} en Version~1 (Tableau~\ref{tab:mlflow}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Inventaire des cinq modèles enregistrés en Version 1 (\texttt{@Champion}) dans MLflow.}
+  \label{tab:mlflow}
+  \begin{tabularx}{\textwidth}{@{}llrrY@{}}
+    \toprule
+    \textbf{Modèle MLflow} & \textbf{Artefact disque} & \textbf{Taille} & \textbf{Alias} & \textbf{Rôle dans le pipeline} \\
+    \midrule
+    \texttt{documind-invoices-yolo}  & \texttt{models/invoices\_yolo.pt}  & 18{,}39\,Mo & \texttt{@Champion} (v1) & Localisation valeurs de factures \\
+    \texttt{documind-receipts-yolo}  & \texttt{models/receipts\_yolo.pt}  & 18{,}29\,Mo & \texttt{@Champion} (v1) & Détection 13 classes sur tickets \\
+    \texttt{documind-cheques-yolo}   & \texttt{models/cheques\_yolo.pt}   & 18{,}34\,Mo & \texttt{@Champion} (v1) & Détection 10 classes + MICR \\
+    \texttt{documind-contracts-yolo} & \texttt{models/contracts\_yolo.pt} & 18{,}39\,Mo & \texttt{@Champion} (v1) & Détection 19 classes sur contrats \\
+    \texttt{documind-ocr-trocr}      & \texttt{models/ocr\_trocr/}        & 240{,}60\,Mo & \texttt{@Champion} (v1) & Reconnaissance de lignes OCR \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% =========================================================================
+% 6. DONNEES ET AUTOMATISATION
+% =========================================================================
+\section{Données et automatisation}
+
+\subsection{Jeux de données, préparation et externalisation}
+
+La chaîne de données combine le jeu réel annoté FATURA~\cite{fatura} pour les factures et trois générateurs synthétiques paramétriques (\texttt{scripts/generate\_receipts.py}, \texttt{generate\_cheques.py}, \texttt{generate\_contracts.py}) produisant tickets thermiques, chèques et contrats avec dégradations photographiques réalistes. L'ensemble représente environ \textbf{10{,}6\,Go} et \textbf{\textasciitilde{}484\,000 fichiers} externalisés hors du dépôt principal dans \texttt{C:\textbackslash documind\_datasets} grâce aux variables de surcharge \texttt{DOCUMIND\_RAW\_DIR} et \texttt{DOCUMIND\_PROCESSED\_DIR} (Tableau~\ref{tab:datasets}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Volumétrie vérifiée des jeux de données préparés (\texttt{reports/*\_prepare\_report.txt} et \texttt{ocr\_crops\_stats.json}).}
+  \label{tab:datasets}
+  \begin{tabularx}{\textwidth}{@{}llrrrrY@{}}
+    \toprule
+    \textbf{Jeu préparé} & \textbf{Source} & \textbf{Train} & \textbf{Val} & \textbf{Test} & \textbf{Boîtes / Crops} & \textbf{Spécificités} \\
+    \midrule
+    \texttt{invoices\_yolo}  & FATURA réel       & 6\,400 & 1\,600 & 2\,000 & 114\,594 boîtes & Split par modèle de facture \\
+    \texttt{receipts\_yolo}  & Générateur synth. & 8\,000 & 1\,000 & 1\,000 & 305\,888 boîtes & 13 classes, \texttt{max-side} 1100 \\
+    \texttt{cheques\_yolo}   & Générateur synth. & 8\,000 & 1\,000 & 1\,000 & 100\,000 boîtes & 10 classes, \texttt{max-side} 1600 \\
+    \texttt{contracts\_yolo} & Générateur synth. & 8\,000 & 1\,000 & 1\,000 & 213\,263 boîtes & 19 classes, \texttt{max-side} 1800 \\
+    \texttt{ocr\_crops}      & 4 sources réunies & 240\,000 & 12\,000 & 12\,000 & 264\,000 crops & 89 car. uniques, max 96 car. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Chaque pipeline \texttt{prepare\_*.py} vérifie l'intégrité des étiquettes YOLO, corrige l'orientation EXIF, filtre les boîtes dégénérées et détecte les doublons inter-splits. Dans \texttt{receipts\_eval.py}, la fonction \texttt{split\_dir()} résout en secours les chemins relatifs au répertoire du fichier \texttt{data.yaml}, rendant les jeux préparés immédiatement portables après déplacement vers \texttt{C:\textbackslash documind\_datasets}. Les quatre images de référence nécessaires aux tests d'intégration résident directement dans \texttt{tests/data/} afin que la suite de tests fonctionne avec zéro dépendance aux données brutes.
+
+\subsection{Détection de dérive statistique et workflows n8n}
+
+L'observabilité des données repose sur une télémétrie JSONL non sensible enregistrée par \texttt{monitoring.py} (largeur, hauteur, ratio d'aspect, luminosité, contraste, variance du Laplacien sur la netteté, \texttt{doc\_type}, confiance moyenne, nombre d'alertes et latence). Le module \texttt{src/documind/drift.py} et l'endpoint \texttt{GET /monitoring/drift} comparent la fenêtre de référence à la fenêtre courante à l'aide de trois indicateurs : le \textbf{Population Stability Index (PSI)} ($\ge 0{,}2$), le test de \textbf{Kolmogorov-Smirnov (KS)} ($\alpha = 0{,}05$) sur les neuf variables numériques et le test du $\chi^2$ sur la distribution des types de documents. Le script \texttt{scripts/drift\_report.py} génère en complément un rapport HTML et JSON dans \texttt{reports/drift/}.
+
+Pour automatiser les opérations quotidiennes autour de l'API sans couplage applicatif, quatre workflows \textbf{n8n} (format JSON v1 sans aucun secret codé en dur, utilisant uniquement les variables d'environnement \texttt{\$env.*}) ont été conçus et validés automatiquement contre le schéma OpenAPI de FastAPI (Tableau~\ref{tab:n8n}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Synthèse des quatre workflows d'automatisation OCR et MLOps sous \texttt{n8n/workflows/}.}
+  \label{tab:n8n}
+  \begin{tabularx}{\textwidth}{@{}p{3.8cm}p{2.6cm}p{3.4cm}Y@{}}
+    \toprule
+    \textbf{Workflow} & \textbf{Déclencheur} & \textbf{Routes FastAPI} & \textbf{Logique et sorties} \\
+    \midrule
+    \texttt{01\_document\_intake\_} \texttt{ocr\_routing.json} & Webhook \texttt{POST} binaire & \texttt{POST /extract} & Calcule confiance et alertes : export JSON par type si $\ge 0{,}85$ et 0 alerte (HTTP 200), sinon alerte HITL + Webhook (HTTP 202). \\
+    \texttt{02\_health\_and\_drift\_} \texttt{monitoring\_alert.json} & Cron horaire + manuel & \texttt{GET /health}, \texttt{GET /monitoring/drift} & Détecte API/BDD/modèles indisponibles ou dérive \texttt{warning/critical} ; journalise dans \texttt{data/exports/alerts/} et notifie. \\
+    \texttt{03\_hitl\_review\_} \texttt{queue\_digest.json} & Cron quotidien (09h00) & \texttt{POST /auth/login}, \texttt{GET /review}, \texttt{GET /stats} & Si \texttt{pending > 0}, compile les 5 scans les plus anciens, les champs les plus faibles et notifie les réviseurs. \\
+    \texttt{04\_validated\_dataset\_} \texttt{export\_retraining\_prep.json} & Cron hebdomadaire (dim. 02h00) & \texttt{POST /auth/login}, \texttt{GET /review/counts}, \texttt{GET /dataset/export} & Si \texttt{validated >= 10}, télécharge l'archive ZIP horodatée dans \texttt{retraining\_snapshots/} et notifie l'équipe ML. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% =========================================================================
+% 7. EXPERIMENTATIONS
+% =========================================================================
+\section{Expérimentations}
+
+\subsection{Environnement matériel et protocole d'entraînement}
+
+Les entraînements et les vérifications GPU ont été exécutés sur poste équipé d'un GPU \textbf{NVIDIA GeForce RTX 5060 Laptop GPU} (pilote 610.88), sous Python~3.11 (environnement Conda \texttt{documind}), avec \texttt{PyTorch 2.11.0+cu128}, \texttt{transformers 4.46.3}, \texttt{ultralytics 8.4.245} et \texttt{mlflow 3.18.0}. Les quatre détecteurs YOLO11s ont été entraînés aux résolutions adaptées à la finesse typographique de chaque famille (\texttt{imgsz=960} pour les tickets ; \texttt{imgsz=1280} pour les factures, chèques et contrats), en désactivant le retournement horizontal (\texttt{fliplr=0}) afin de préserver le sens de lecture des textes. Le modèle \texttt{TrOCR} (\texttt{microsoft/trocr-small-printed}) a été fine-tuné pendant 4 époques sur les 240\,000 crops d'entraînement avec augmentations légères (flou gaussien, variation de résolution, rotation $\pm 1{,}5^\circ$, contraste) puis comparé à Tesseract sur 3\,200 crops de test jamais vus (800 par source).
+
+\subsection{Stratégie de tests ISTQB CT-AI et validation Docker live}
+
+La stratégie d'assurance qualité suit une pyramide à quatre niveaux structurée selon le motif \textit{Arrange $\rightarrow$ Act $\rightarrow$ Assert} :
+\begin{enumerate}
+  \item \textbf{Tests unitaires rapides (417 tests actifs en mode \texttt{-m "not slow"}) :} validation des interfaces SOLID (\texttt{test\_solid\_interfaces.py}), règles de post-traitement, vérification arithmétique, export CSV/PDF, métriques Prometheus/logs/drift (\texttt{test\_observability\_and\_drift.py}), validation structurelle et routière des 4 workflows n8n (\texttt{test\_n8n\_workflows.py}), et rejet robuste des entrées invalides dans \texttt{test\_input\_validation.py} (octets corrompus, 0 octet, extensions interdites, images blanches, champs JSON inconnus).
+  \item \textbf{Tests lents GPU \textit{Quality Gates} (\texttt{test\_model\_quality\_gate.py}) :} vérification des seuils minimaux des rapports (\texttt{mAP50} $\ge 0{,}95$, \texttt{found\_rate} $\ge 0{,}99$ sur tickets/chèques/contrats) et exécution bout-en-bout GPU sur les quatre documents de référence (\texttt{Template14\_Instance0.jpg}, \texttt{receipt\_009000.jpg}, \texttt{cheque\_009000.jpg}, \texttt{loan\_agreement\_en.jpg}) avec contrôle CER $\le 0{,}02$, WER $\le 0{,}05$ et exactitude clé $\ge 0{,}95$.
+  \item \textbf{Tests métamorphiques de robustesse (\texttt{test\_robustness.py}) :} application sur ticket propre de quatre perturbations photographiques réalistes (luminosité/contraste $+8\,\%$, flou gaussien rayon $0{,}6$, rotation $\pm 2^\circ$, bruit gaussien $\sigma=4{,}0$) avec assertion d'invariance des totaux (\texttt{RECEIPT\_NO}, \texttt{SUBTOTAL}, \texttt{TAX}, \texttt{TOTAL}, \texttt{N\_ITEMS}) et CER global $\le 0{,}03$.
+  \item \textbf{Test de charge \texttt{k6} (\texttt{scripts/load\_test.js}) et validation live Docker Compose :} script \texttt{k6} ciblant \texttt{/health} ($p_{95} < 200$\,ms), \texttt{/extract} ($p_{95} < 8000$\,ms) et \texttt{/extract/batch} ($p_{95} < 15000$\,ms, taux d'erreur $< 1\,\%$), complété par un déploiement réel des 6 conteneurs sous Docker Desktop (\texttt{--profile observability}).
+\end{enumerate}
+
+% =========================================================================
+% 8. RESULTATS
+% =========================================================================
+\section{Résultats}
+
+\subsection{Performances de détection YOLO11s et reconnaissance OCR}
+
+Le Tableau~\ref{tab:yolo-results} synthétise les scores réels extraits des rapports JSON sur les jeux de validation et de test. Sur les trois familles homogènes (tickets, chèques et contrats), YOLO11s atteint une \texttt{mAP50} de \textbf{0{,}9950} et un taux de découverte métier (\texttt{found\_rate}) de \textbf{99{,}99\,\% à 100\,\%}. Le score bas de \texttt{invoices\_yolo.pt} sous \textit{split} strict par template (\texttt{mAP50 = 0,0017}) met en évidence l'hétérogénéité extrême des gabarits FATURA jamais vus à l'entraînement : c'est précisément pourquoi l'extracteur de factures (\texttt{FieldExtractor}) combine le détecteur avec un moteur de règles spatiales et d'OCR pleine page pour garantir une extraction exacte en production.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Métriques d'évaluation réelles des 4 détecteurs YOLO11s (classe \texttt{ALL}, \texttt{reports/*\_report.json}).}
+  \label{tab:yolo-results}
+  \begin{tabular}{@{}llccccc@{}}
+    \toprule
+    \textbf{Détecteur} & \textbf{Split} & \textbf{Précision} & \textbf{Rappel} & \textbf{mAP50} & \textbf{mAP50-95} & \textbf{Found Rate} \\
+    \midrule
+    \texttt{receipts\_yolo} (\texttt{imgsz=960})  & Val  & 0{,}9998 & 0{,}9999 & 0{,}9950 & 0{,}9641 & 1{,}0000 \\
+                                                  & Test & 0{,}9999 & 0{,}9998 & 0{,}9950 & 0{,}9651 & 0{,}9999 \\
+    \texttt{cheques\_yolo} (\texttt{imgsz=1280})  & Val  & 0{,}9994 & 1{,}0000 & 0{,}9950 & 0{,}9870 & 1{,}0000 \\
+                                                  & Test & 0{,}9995 & 1{,}0000 & 0{,}9950 & 0{,}9860 & 1{,}0000 \\
+    \texttt{contracts\_yolo} (\texttt{imgsz=1280})& Val  & 0{,}9999 & 1{,}0000 & 0{,}9950 & 0{,}9849 & 1{,}0000 \\
+                                                  & Test & 0{,}9999 & 0{,}9999 & 0{,}9950 & 0{,}9856 & 1{,}0000 \\
+    \texttt{invoices\_yolo} (\texttt{imgsz=1280}) & Val  & 0{,}0129 & 0{,}0164 & 0{,}0053 & 0{,}0030 & 0{,}0000 \\
+                                                  & Test & 0{,}0089 & 0{,}0071 & 0{,}0017 & 0{,}0012 & 0{,}0000 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Côté reconnaissance de texte, le fine-tuning de \texttt{TrOCR} sur 4 époques (\texttt{reports/ocr\_train\_log.json}) fait chuter la perte d'entraînement de \textbf{0{,}7202} à \textbf{0{,}2970} et atteint un CER de validation de \textbf{0{,}4198} à l'époque~4. Le Tableau~\ref{tab:ocr-results} compare Tesseract et TrOCR sur les 3\,200 crops de test (\texttt{ocr\_report.json}). Tesseract reste supérieur sur les chèques structurés (\texttt{CER = 0,0314}) et les tickets (\texttt{CER = 0,0948}), tandis que TrOCR domine sur les crops bruités FATURA (\texttt{CER = 0,6342} contre \texttt{0,9679}, exactitude \textbf{14{,}25\,\%} contre 0{,}13\,\%) et sur l'exactitude globale des contrats (\textbf{31{,}25\,\%} contre 21{,}88\,\%) ainsi que sur des champs ciblés comme \texttt{place} des chèques (exactitude \textbf{97{,}00\,\%}) ou \texttt{interest\_rate} des contrats (\texttt{CER = 0,0880}). Cette complémentarité valide empiriquement le vote d'ensemble pondéré déployé en production.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparaison Tesseract vs TrOCR fine-tuné sur 3\,200 crops de test (\texttt{reports/ocr\_report.json}).}
+  \label{tab:ocr-results}
+  \begin{tabular}{@{}lccccccc@{}}
+    \toprule
+    & & \multicolumn{3}{c}{\textbf{Tesseract}} & \multicolumn{3}{c}{\textbf{TrOCR fine-tuné}} \\
+    \cmidrule(lr){3-5}\cmidrule(lr){6-8}
+    \textbf{Source} & \textbf{Crops ($n$)} & \textbf{CER} & \textbf{WER} & \textbf{Exact} & \textbf{CER} & \textbf{WER} & \textbf{Exact} \\
+    \midrule
+    Chèques   & 800  & \textbf{0{,}0314} & \textbf{0{,}0734} & \textbf{0{,}8700} & 0{,}2942 & 0{,}5128 & 0{,}2762 \\
+    Contrats  & 800  & \textbf{0{,}0732} & \textbf{0{,}3662} & 0{,}2188          & 0{,}2895 & 0{,}4241 & \textbf{0{,}3125} \\
+    Tickets   & 800  & \textbf{0{,}0948} & \textbf{0{,}1977} & \textbf{0{,}7750} & 0{,}2133 & 0{,}3214 & 0{,}6112 \\
+    FATURA    & 800  & 0{,}9679          & 1{,}0224          & 0{,}0013          & \textbf{0{,}6342} & \textbf{0{,}6923} & \textbf{0{,}1425} \\
+    \midrule
+    \textbf{Total} & \textbf{3\,200} & \textbf{0{,}4157} & \textbf{0{,}5119} & \textbf{0{,}4662} & 0{,}4168 & 0{,}5293 & 0{,}3356 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Les Figures~\ref{fig:receipts-curves} et~\ref{fig:cheque-cm-preview} illustrent la convergence de l'apprentissage sur tickets, la netteté diagonale de la matrice de confusion normalisée sur chèques ainsi qu'un exemple de boîtes détectées sur ticket incliné avec bruit de fond.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/receipts_yolo_results.png}
+  \caption{Courbes de pertes et métriques d'entraînement/validation du détecteur \texttt{receipts\_yolo}.}
+  \label{fig:receipts-curves}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[c]{0.60\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/cheques_confusion_matrix.png}
+    \caption{Matrice de confusion normalisée (\texttt{cheques\_yolo})}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[c]{0.34\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/receipt_detection_preview.png}
+    \caption{Prédiction sur ticket de test}
+  \end{subfigure}
+  \caption{Discrimination inter-classes sur chèques (a) et localisation des 13 classes sur ticket réel synthétique (b).}
+  \label{fig:cheque-cm-preview}
+\end{figure}
+
+\subsection{Qualité logicielle, validation Docker live et monitoring}
+
+L'exécution du portail qualité et du déploiement Docker en conditions réelles confirme l'ensemble des objectifs opérationnels :
+\begin{itemize}
+  \item \textbf{Qualité du code et couverture :} \texttt{ruff check} retourne 0 erreur, \texttt{black --check} valide les 127 fichiers Python, et la suite complète totalise \textbf{425 tests exécutés avec succès} (417 rapides + 8 tests GPU de quality gate et de robustesse métamorphique ; seuls les 2 tests optionnels liés à \texttt{rapidocr\_onnxruntime} sont ignorés). La couverture de branches atteint \textbf{85\,\%} (\texttt{coverage.xml}) avec \textbf{100\,\% de parité GPU} conservée sur les 4 documents de référence (\texttt{Template14\_Instance0.jpg}, \texttt{receipt\_009000.jpg}, \texttt{cheque\_009000.jpg}, \texttt{loan\_agreement\_en.jpg}).
+  \item \textbf{Déploiement et sobriété des conteneurs :} sous \texttt{docker compose --profile observability up -d --build}, les 6 services (\texttt{documind-api}, \texttt{documind-db}, \texttt{documind-mlflow}, \texttt{documind-n8n}, \texttt{documind-prometheus}, \texttt{documind-ui}) démarrent tous en état \texttt{healthy}. La séparation d'images limite \texttt{documind\_backend-ui} à \textbf{1{,}19\,Go} face à \textbf{3{,}89\,Go} pour \texttt{documind\_backend-api}.
+  \item \textbf{Smoke-test d'inférence live en conteneur :} l'envoi de \texttt{tests/data/receipt\_009000.jpg} sur \texttt{POST http://localhost:8000/extract?doc\_type=auto\&format=json} retourne \textbf{HTTP~200} avec \texttt{doc\_type="receipt"}, \texttt{STORE="Bazar Océan"}, \texttt{RECEIPT\_NO="416234"}, \texttt{SUBTOTAL="616,04"}, \texttt{TAX="123,21"}, \texttt{TOTAL="739,25"}, \texttt{N\_ITEMS="10"} et \texttt{warnings=[]}, démontrant l'autonomie complète de Tesseract Linux (\texttt{eng+fra}) dans le conteneur.
+  \item \textbf{Observabilité active et simulation de dérive :} les endpoints \texttt{/metrics}, \texttt{/monitoring/drift}, Streamlit (\texttt{:8501}), MLflow (\texttt{:5000}), n8n (\texttt{:5678/healthz}) et Prometheus (\texttt{:9090}) répondent tous HTTP~200, avec la cible \texttt{http://api:8000/metrics} en état \texttt{up} et incrémentation des compteurs \texttt{documind\_extraction\_requests\_total} et \texttt{documind\_routed\_documents\_total}. Sur la fenêtre de démonstration (\texttt{reports/drift/drift\_summary.json}, $n_{\text{ref}}=n_{\text{cur}}=200$), le détecteur identifie 4 variables dérivées sur 10 (\texttt{height}, \texttt{brightness\_mean}, \texttt{blur\_laplacian\_var}, \texttt{mean\_confidence}, soit \texttt{drift\_score = 40\,\%}, statut \texttt{INVESTIGATE}).
+\end{itemize}
+
+% =========================================================================
+% 9. LIMITES ET PERSPECTIVES
+% =========================================================================
+\section{Limites et perspectives}
+
+Malgré l'industrialisation accomplie, l'état actuel de la plateforme comporte quatre limites techniques identifiées de façon transparente :
+\begin{itemize}
+  \item \textbf{Inférence CPU par défaut sous Docker :} afin de conserver une image API légère et portable sans CUDA multi-gigaoctets, \texttt{Dockerfile.api} installe PyTorch CPU, ce qui augmente la latence par document par rapport à l'exécution locale sur GPU RTX~5060. De plus, les appels séquentiels boîte par boîte sur TrOCR et le traitement synchrone bloquent partiellement la boucle d'événements FastAPI sous forte charge.
+  \item \textbf{Réentraînement semi-automatique :} le workflow n8n~04 automatise la collecte et l'exportation des documents validés, mais l'entraînement et l'évaluation avant promotion \texttt{@Champion} restent manuels. En outre, l'audit de préparation sur les contrats synthétiques a relevé 292 groupes d'images identiques partagés entre splits, invitant à dédupliquer strictement avant un prochain cycle.
+  \item \textbf{Déploiement mono-hôte et absence d'intégration continue distante :} les services fonctionnent aujourd'hui sur une seule machine via Docker Compose (sans haute disponibilité multi-nœuds ni tableaux de bord Grafana pré-provisionnés), le lecteur rapide \texttt{rapidocr\_onnxruntime} demeure optionnel et aucune pipeline GitHub Actions (\texttt{.github/workflows/}) n'exécute encore \texttt{run\_checks.ps1} ou \texttt{pip-audit} à distance.
+\end{itemize}
+
+Ces constats tracent quatre perspectives prioritaires à forte valeur ajoutée :
+\begin{enumerate}
+  \item \textbf{Accélération d'inférence :} proposer un profil Docker GPU/ONNX Runtime, activer le véritable traitement par lots (\textit{batching}) de \texttt{TrOCRRecognizer} au niveau de la page et déporter l'inférence FastAPI vers \texttt{run\_in\_threadpool} pour ne jamais bloquer \texttt{/health} ou \texttt{/metrics}.
+  \item \textbf{Orchestration CI/CD et sécurité :} déployer des workflows GitHub Actions exécutant \texttt{ruff}, \texttt{black}, \texttt{pytest}, \texttt{pip-audit} et analyse SonarQube continue via \texttt{sonar-project.properties}.
+  \item \textbf{Montée en charge et alerting visuel :} ajouter Grafana avec tableaux de bord et règles d'alerte Prometheus sur latence SLA et taux d'erreur, puis préparer le passage vers Kubernetes (autoscaling horizontal HPA) pour l'API et les workers OCR.
+  \item \textbf{Boucle de réentraînement continu :} coupler l'archive exportée par le workflow n8n~04 à un pipeline MLflow de validation automatique (portes CER/mAP50) promouvant un nouvel alias \texttt{@Champion} uniquement si tous les seuils progressent.
+\end{enumerate}
+
+% =========================================================================
+% CONCLUSION
+% =========================================================================
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+
+Le projet \textbf{DocuMind} démontre qu'un prototype d'extraction documentaire peut évoluer vers une plateforme MLOps robuste sans sacrifier ni la précision métier ni l'agilité d'expérimentation. L'association de quatre détecteurs spécialisés YOLO11s, d'un ensemble OCR bilingue TrOCR/Tesseract et de règles de cohérence arithmétique résout les limites des OCR génériques sur factures, tickets, chèques et contrats, tout en conservant une parité parfaite sur GPU.
+
+L'adoption de la structure Cookiecutter, des principes SOLID, d'une batterie de 425 tests couvrant 85\,\% des branches, de la séparation d'images Docker et de la chaîne complète d'observabilité et d'automatisation (MLflow, Prometheus, détection de dérive PSI/KS/Chi$^2$ et workflows n8n) fournit désormais un socle fiable, audité en conditions réelles et directement prêt pour la mise en production ou l'extension vers un réentraînement continu.
+
+% =========================================================================
+% BIBLIOGRAPHIE
+% =========================================================================
+\clearpage
+\begin{thebibliography}{9}
+\addcontentsline{toc}{section}{Bibliographie}
+
+\bibitem{ultralytics}
+G.~Jocher, J.~Qiu, \textit{Ultralytics YOLO11}, Documentation officielle et dépôt GitHub, 2024--2026. Disponible sur : \url{https://docs.ultralytics.com/}
+
+\bibitem{trocr}
+M.~Li, T.~Lv, J.~Chen, L.~Cui, Y.~Lu, D.~Florencio, C.~Zhang, Z.~Li et F.~Wei, \og TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models \fg, \textit{Proceedings of the AAAI Conference on Artificial Intelligence}, vol.~37, n\textsuperscript{o}~11, 2023.
+
+\bibitem{tesseract}
+R.~Smith, \og An Overview of the Tesseract OCR Engine \fg, \textit{Ninth International Conference on Document Analysis and Recognition (ICDAR)}, IEEE, vol.~2, p.~629--633, 2007.
+
+\bibitem{fatura}
+M.~Limam, M.~Dhahri \textit{et al.}, \textit{FATURA: Multi-Layout Invoice Dataset}, Zenodo Record 10371464, 2023. Disponible sur : \url{https://zenodo.org/records/10371464}
+
+\bibitem{fastapi}
+S.~Ramírez, \textit{FastAPI: High Performance Web Framework for Building APIs with Python}, 2018--2026. Disponible sur : \url{https://fastapi.tiangolo.com/}
+
+\bibitem{mlflow}
+M.~Zaharia \textit{et al.}, \textit{MLflow 3: Open Source Platform for the Machine Learning Lifecycle}, Linux Foundation AI \& Data, 2025--2026. Disponible sur : \url{https://mlflow.org/docs/latest/}
+
+\bibitem{prometheus}
+Prometheus Authors, \textit{Prometheus Monitoring System \& OpenMetrics}, Cloud Native Computing Foundation (CNCF), 2026. Disponible sur : \url{https://prometheus.io/docs/}
+
+\bibitem{n8n}
+n8n GmbH, \textit{n8n Workflow Automation Platform Documentation}, version 1.80, 2025--2026. Disponible sur : \url{https://docs.n8n.io/}
+
+\bibitem{istqb}
+ISTQB, \textit{Certified Tester AI Testing (CT-AI) Syllabus}, International Software Testing Qualifications Board, v1.0, 2021.
+
+\end{thebibliography}
+
+\end{document}

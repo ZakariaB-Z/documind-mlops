@@ -1,0 +1,159 @@
+{
+  "base": "microsoft/trocr-small-printed",
+  "sources": null,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.7202,
+      "val": {
+        "all": {
+          "n": 1500,
+          "cer": 0.5241,
+          "wer": 0.6224,
+          "exact": 0.3247
+        },
+        "by_source": {
+          "cheques": {
+            "n": 372,
+            "cer": 0.3716,
+            "wer": 0.5533,
+            "exact": 0.3387
+          },
+          "contracts": {
+            "n": 370,
+            "cer": 0.3924,
+            "wer": 0.516,
+            "exact": 0.3757
+          },
+          "fatura": {
+            "n": 387,
+            "cer": 0.7358,
+            "wer": 0.7809,
+            "exact": 0.1163
+          },
+          "receipts": {
+            "n": 371,
+            "cer": 0.3481,
+            "wer": 0.4837,
+            "exact": 0.4771
+          }
+        }
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.344,
+      "val": {
+        "all": {
+          "n": 1500,
+          "cer": 0.431,
+          "wer": 0.5924,
+          "exact": 0.3987
+        },
+        "by_source": {
+          "cheques": {
+            "n": 372,
+            "cer": 0.2884,
+            "wer": 0.5216,
+            "exact": 0.4005
+          },
+          "contracts": {
+            "n": 370,
+            "cer": 0.2948,
+            "wer": 0.453,
+            "exact": 0.4216
+          },
+          "fatura": {
+            "n": 387,
+            "cer": 0.6449,
+            "wer": 0.8263,
+            "exact": 0.1447
+          },
+          "receipts": {
+            "n": 371,
+            "cer": 0.2348,
+            "wer": 0.3182,
+            "exact": 0.6388
+          }
+        }
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3117,
+      "val": {
+        "all": {
+          "n": 1500,
+          "cer": 0.4551,
+          "wer": 0.6221,
+          "exact": 0.2933
+        },
+        "by_source": {
+          "cheques": {
+            "n": 372,
+            "cer": 0.3701,
+            "wer": 0.5975,
+            "exact": 0.2419
+          },
+          "contracts": {
+            "n": 370,
+            "cer": 0.3476,
+            "wer": 0.4933,
+            "exact": 0.3054
+          },
+          "fatura": {
+            "n": 387,
+            "cer": 0.6007,
+            "wer": 0.7868,
+            "exact": 0.137
+          },
+          "receipts": {
+            "n": 371,
+            "cer": 0.3204,
+            "wer": 0.4342,
+            "exact": 0.496
+          }
+        }
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.297,
+      "val": {
+        "all": {
+          "n": 1500,
+          "cer": 0.4198,
+          "wer": 0.5241,
+          "exact": 0.3427
+        },
+        "by_source": {
+          "cheques": {
+            "n": 372,
+            "cer": 0.309,
+            "wer": 0.5062,
+            "exact": 0.3065
+          },
+          "contracts": {
+            "n": 370,
+            "cer": 0.3182,
+            "wer": 0.4654,
+            "exact": 0.3459
+          },
+          "fatura": {
+            "n": 387,
+            "cer": 0.5909,
+            "wer": 0.6415,
+            "exact": 0.1705
+          },
+          "receipts": {
+            "n": 371,
+            "cer": 0.2443,
+            "wer": 0.3451,
+            "exact": 0.5553
+          }
+        }
+      }
+    }
+  ],
+  "best_val_cer": 0.4198
+}

@@ -1,0 +1,393 @@
+{
+  "weights": "models/invoices_yolo.pt",
+  "imgsz": 1280,
+  "rows": [
+    {
+      "split": "val",
+      "class": "ALL",
+      "precision": 0.012877307654788693,
+      "recall": 0.016398194986631854,
+      "mAP50": 0.005330927272984329,
+      "mAP50-95": 0.0029604321925355845,
+      "found_rate": 0.0
+    },
+    {
+      "split": "val",
+      "class": "BUYER",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "val",
+      "class": "CONDITIONS",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "val",
+      "class": "DATE",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "val",
+      "class": "DISCOUNT",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "val",
+      "class": "DUE_DATE",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "val",
+      "class": "LOGO",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "val",
+      "class": "NOTE",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "val",
+      "class": "NUMBER",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "val",
+      "class": "PAYMENT_DETAILS",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "val",
+      "class": "SELLER_ADDRESS",
+      "precision": 0.21715526601520088,
+      "recall": 0.2857142857142857,
+      "mAP50": 0.100322164023366,
+      "mAP50-95": 0.056118892460867265,
+      "found_rate": 0.0
+    },
+    {
+      "split": "val",
+      "class": "SELLER_EMAIL",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "val",
+      "class": "SELLER_NAME",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "val",
+      "class": "SELLER_SITE",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "val",
+      "class": "SEND_TO",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "val",
+      "class": "SUB_TOTAL",
+      "precision": 0.010309278350515464,
+      "recall": 0.010851419031719533,
+      "mAP50": 0.00015587529976019186,
+      "mAP50-95": 4.8361310951239014e-05,
+      "found_rate": 0.0
+    },
+    {
+      "split": "val",
+      "class": "TAX",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "val",
+      "class": "TITLE",
+      "precision": 0.017204301075268817,
+      "recall": 0.015,
+      "mAP50": 0.0008095788635760586,
+      "mAP50-95": 8.095788635760586e-05,
+      "found_rate": 0.0
+    },
+    {
+      "split": "val",
+      "class": "TOTAL",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "val",
+      "class": "TOTAL_WORDS",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "test",
+      "class": "ALL",
+      "precision": 0.00886893502184443,
+      "recall": 0.007051136363636363,
+      "mAP50": 0.0016874714538919556,
+      "mAP50-95": 0.001238648103229737,
+      "found_rate": 0.0
+    },
+    {
+      "split": "test",
+      "class": "BUYER",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "test",
+      "class": "CONDITIONS",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "test",
+      "class": "DATE",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "test",
+      "class": "DISCOUNT",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "test",
+      "class": "DUE_DATE",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "test",
+      "class": "GST",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "test",
+      "class": "GSTIN",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "test",
+      "class": "LOGO",
+      "precision": 0.17996505532906232,
+      "recall": 0.1545,
+      "mAP50": 0.037047448908699945,
+      "mAP50-95": 0.027242565963361904,
+      "found_rate": 0.0
+    },
+    {
+      "split": "test",
+      "class": "NOTE",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "test",
+      "class": "NUMBER",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "test",
+      "class": "PAYMENT_DETAILS",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "test",
+      "class": "PO_NUMBER",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "test",
+      "class": "SELLER_ADDRESS",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "test",
+      "class": "SELLER_EMAIL",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "test",
+      "class": "SELLER_NAME",
+      "precision": 0.015151515151515152,
+      "recall": 0.000625,
+      "mAP50": 7.692307692307693e-05,
+      "mAP50-95": 7.692307692307692e-06,
+      "found_rate": 0.0
+    },
+    {
+      "split": "test",
+      "class": "SELLER_SITE",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "test",
+      "class": "SEND_TO",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "test",
+      "class": "SUB_TOTAL",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "test",
+      "class": "TAX",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "test",
+      "class": "TITLE",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "test",
+      "class": "TOTAL",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    },
+    {
+      "split": "test",
+      "class": "TOTAL_WORDS",
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "found_rate": 0.0
+    }
+  ]
+}

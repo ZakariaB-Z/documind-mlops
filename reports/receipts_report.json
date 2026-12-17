@@ -1,0 +1,258 @@
+{
+  "weights": "models/receipts_yolo.pt",
+  "imgsz": 960,
+  "rows": [
+    {
+      "split": "val",
+      "class": "ALL",
+      "precision": 0.9998495704603398,
+      "recall": 0.9998737520921767,
+      "mAP50": 0.9949999999999998,
+      "mAP50-95": 0.9640730432013129,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "store_name",
+      "precision": 1.0,
+      "recall": 0.9986222411548586,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9367955858435636,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "address",
+      "precision": 1.0,
+      "recall": 0.9997365360434383,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9631822461782921,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "phone",
+      "precision": 0.9998063970607399,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9777636814664812,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "date",
+      "precision": 0.9997738906281646,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.976127796070673,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "time",
+      "precision": 0.9997779097877891,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9879710310289967,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "receipt_number",
+      "precision": 0.9997642676937751,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9781217625947731,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "item_name",
+      "precision": 0.9999670060171232,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.955399214730879,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "item_qty",
+      "precision": 0.9999790351572082,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9148250467829804,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "item_price",
+      "precision": 0.9999533976291868,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9848407088697936,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "subtotal",
+      "precision": 0.99974226238786,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9731337565257123,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "tax",
+      "precision": 0.9997509509754815,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.969758355761627,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "total",
+      "precision": 0.9997491443818608,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9647439220961292,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "payment_method",
+      "precision": 0.9997801542652297,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9502864536671677,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "ALL",
+      "precision": 0.9998764197568826,
+      "recall": 0.9997725591226607,
+      "mAP50": 0.9949999999999998,
+      "mAP50-95": 0.965087766367585,
+      "found_rate": 0.9999
+    },
+    {
+      "split": "test",
+      "class": "store_name",
+      "precision": 1.0,
+      "recall": 0.9970432685945896,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9398019771957051,
+      "found_rate": 0.999
+    },
+    {
+      "split": "test",
+      "class": "address",
+      "precision": 0.9999300443628313,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9663866505075089,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "phone",
+      "precision": 0.9997737127405654,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9791160161370055,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "date",
+      "precision": 0.999817971050889,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.979894341991292,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "time",
+      "precision": 0.9998157388363135,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9864520210151764,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "receipt_number",
+      "precision": 0.9998612521404636,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.977742818487067,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "item_name",
+      "precision": 0.9999850510177392,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9562266020870703,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "item_qty",
+      "precision": 0.9999826204841206,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9134000233335208,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "item_price",
+      "precision": 0.9999696716477847,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.984675378814398,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "subtotal",
+      "precision": 0.9997912735199878,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9741674322013996,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "tax",
+      "precision": 0.9998125931946376,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9697354592233909,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "total",
+      "precision": 0.9997922709009667,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9646104588021018,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "payment_method",
+      "precision": 0.9998612569431762,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9539317829829667,
+      "found_rate": 1.0
+    }
+  ]
+}

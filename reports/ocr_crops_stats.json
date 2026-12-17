@@ -1,0 +1,20 @@
+{
+  "counts": {
+    "test/cheques": 3000,
+    "test/contracts": 3000,
+    "test/fatura": 3000,
+    "test/receipts": 3000,
+    "train/cheques": 60000,
+    "train/contracts": 60000,
+    "train/fatura": 60000,
+    "train/receipts": 60000,
+    "val/cheques": 3000,
+    "val/contracts": 3000,
+    "val/fatura": 3000,
+    "val/receipts": 3000
+  },
+  "n_chars": 89,
+  "non_ascii": "°ÂÉÊÎâèéîûŒ",
+  "max_len": 96,
+  "seconds": 906.6
+}

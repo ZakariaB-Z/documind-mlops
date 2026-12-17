@@ -1,0 +1,42 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    DOCUMIND_BASE_DIR=/app \
+    TESSERACT_CMD=/usr/bin/tesseract \
+    OCR_LANG=eng+fra
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    tesseract-ocr \
+    tesseract-ocr-eng \
+    tesseract-ocr-fra \
+    libgl1 \
+    libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY pyproject.toml README.md ./
+COPY config ./config
+
+# Install CPU PyTorch in its own cached layer before copying application source
+RUN pip install --upgrade pip setuptools wheel \
+    && pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
+
+COPY src ./src
+RUN pip install --no-build-isolation . "scipy>=1.11"
+
+RUN groupadd --gid 10001 documind \
+    && useradd --uid 10001 --gid documind --create-home --shell /bin/bash documind \
+    && mkdir -p /app/models /app/data/scans /app/data/monitoring /app/reports/drift \
+    && chown -R 10001:10001 /app
+
+USER 10001:10001
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)" || exit 1
+
+CMD ["uvicorn", "documind.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

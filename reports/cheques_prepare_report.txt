@@ -1,0 +1,9 @@
+Prepared 10000 pictures in 80s -> data/processed/cheques_yolo
+
+train   8000 pictures   80000 boxes (10.0 per picture)  {'bank_name': 8000, 'cheque_number': 8000, 'amount_words': 8000, 'payee': 8000, 'amount_digits': 8000, 'place': 8000, 'date': 8000, 'signature': 8000, 'account_number': 8000, 'micr_line': 8000}
+val     1000 pictures   10000 boxes (10.0 per picture)  {'bank_name': 1000, 'cheque_number': 1000, 'amount_words': 1000, 'payee': 1000, 'amount_digits': 1000, 'place': 1000, 'date': 1000, 'signature': 1000, 'account_number': 1000, 'micr_line': 1000}
+test    1000 pictures   10000 boxes (10.0 per picture)  {'bank_name': 1000, 'cheque_number': 1000, 'amount_words': 1000, 'payee': 1000, 'amount_digits': 1000, 'place': 1000, 'date': 1000, 'signature': 1000, 'account_number': 1000, 'micr_line': 1000}
+[train]    598 x resized
+[val]     84 x resized
+[test]     74 x resized
+WARNING 75 group(s) of identical pictures (166 files) appear in more than one split, e.g. train/cheque_000211, test/cheque_009309; train/cheque_000231, test/cheque_009643. The val/test scores would be too good: keep each picture in ONE split.

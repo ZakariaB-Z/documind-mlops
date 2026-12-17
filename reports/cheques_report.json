@@ -1,0 +1,204 @@
+{
+  "weights": "models/cheques_yolo.pt",
+  "imgsz": 1280,
+  "rows": [
+    {
+      "split": "val",
+      "class": "ALL",
+      "precision": 0.9994215072966464,
+      "recall": 0.9999871328427489,
+      "mAP50": 0.9949999999999999,
+      "mAP50-95": 0.9869861292173231,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "bank_name",
+      "precision": 0.9993628189150969,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9949999999999999,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "cheque_number",
+      "precision": 1.0,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9949999999999999,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "amount_words",
+      "precision": 0.9973919404244505,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9583112065591779,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "payee",
+      "precision": 0.9993537293867844,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9947938358049129,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "amount_digits",
+      "precision": 1.0,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9949999999999999,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "place",
+      "precision": 1.0,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9949999999999999,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "date",
+      "precision": 0.999371679999329,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9931246303800529,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "signature",
+      "precision": 0.9993515274873914,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9948932028660751,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "account_number",
+      "precision": 0.9993833767534122,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9949521276810934,
+      "found_rate": 1.0
+    },
+    {
+      "split": "val",
+      "class": "micr_line",
+      "precision": 1.0,
+      "recall": 0.9998713284274884,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9537862888819191,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "ALL",
+      "precision": 0.9994734698228168,
+      "recall": 1.0,
+      "mAP50": 0.9949999999999999,
+      "mAP50-95": 0.986007305183202,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "bank_name",
+      "precision": 0.9993903176685919,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9949999999999999,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "cheque_number",
+      "precision": 1.0,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9949999999999999,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "amount_words",
+      "precision": 0.9977873335326055,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9601376712810495,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "payee",
+      "precision": 0.9993799500159969,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9949017222673076,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "amount_digits",
+      "precision": 1.0,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9949999999999999,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "place",
+      "precision": 1.0,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9949999999999999,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "date",
+      "precision": 0.9994006581289097,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9933331046747785,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "signature",
+      "precision": 0.9993851634834678,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9949688192740306,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "account_number",
+      "precision": 0.9994162709468891,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.994958173534904,
+      "found_rate": 1.0
+    },
+    {
+      "split": "test",
+      "class": "micr_line",
+      "precision": 0.9999750044517066,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50-95": 0.9417735607999523,
+      "found_rate": 1.0
+    }
+  ]
+}

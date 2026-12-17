@@ -1,0 +1,44 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONPATH=/app/src \
+    DOCUMIND_API_URL=http://api:8000
+
+WORKDIR /app
+
+# Lightweight UI runtime only (no PyTorch, YOLO, TrOCR, OpenCV, or Tesseract)
+RUN pip install --upgrade pip \
+    && pip install \
+    "streamlit>=1.40" \
+    "requests>=2.31" \
+    "pandas>=2.1" \
+    "pillow>=10.1" \
+    "pymupdf>=1.24" \
+    "pyyaml>=6.0"
+
+COPY config ./config
+COPY streamlit_app.py ./streamlit_app.py
+COPY src/documind/__init__.py ./src/documind/__init__.py
+COPY src/documind/config.py ./src/documind/config.py
+COPY src/documind/ui ./src/documind/ui
+COPY src/documind/features ./src/documind/features
+COPY src/documind/inference/__init__.py ./src/documind/inference/__init__.py
+COPY src/documind/inference/interfaces.py ./src/documind/inference/interfaces.py
+COPY src/documind/inference/calc_verify.py ./src/documind/inference/calc_verify.py
+COPY src/documind/inference/export.py ./src/documind/inference/export.py
+COPY src/documind/inference/pdf_export.py ./src/documind/inference/pdf_export.py
+
+RUN groupadd --gid 10001 documind \
+    && useradd --uid 10001 --gid documind --create-home --shell /bin/bash documind \
+    && chown -R 10001:10001 /app
+
+USER 10001:10001
+
+EXPOSE 8501
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)" || exit 1
+
+CMD ["streamlit", "run", "streamlit_app.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]

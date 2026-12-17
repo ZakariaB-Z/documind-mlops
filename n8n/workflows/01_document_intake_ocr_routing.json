@@ -1,0 +1,556 @@
+{
+  "name": "DocuMind 01 - Document Intake, OCR & Confidence Routing",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "01-documind-intake-v1",
+  "tags": [
+    {
+      "name": "documind"
+    },
+    {
+      "name": "ocr"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "w1-note-1",
+      "name": "Workflow Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [140, 80],
+      "parameters": {
+        "content": "## DocuMind 01: Document Intake & Confidence Routing\n1. Accepts binary upload (`file`) via `POST /webhook/documind-intake`\n2. Calls DocuMind FastAPI `POST /extract?doc_type=auto&format=json`\n3. Scores mean field confidence & validation warnings\n4. Auto-approves (`conf >= 0.85` & 0 warnings) into `/data/exports/<type>s/` OR routes to HITL alert queue",
+        "height": 200,
+        "width": 520,
+        "color": 4
+      }
+    },
+    {
+      "id": "w1-webhook",
+      "name": "Intake Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [180, 360],
+      "webhookId": "documind-intake-webhook",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "documind-intake",
+        "responseMode": "responseNode",
+        "options": {
+          "binaryPropertyName": "file"
+        }
+      }
+    },
+    {
+      "id": "w1-extract",
+      "name": "Extract via DocuMind API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [420, 360],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.DOCUMIND_API_URL || 'http://api:8000') + '/extract' }}",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "doc_type",
+              "value": "={{ $json.query?.doc_type || 'auto' }}"
+            },
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "file"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000
+        }
+      }
+    },
+    {
+      "id": "w1-score",
+      "name": "Evaluate Confidence & Warnings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [660, 360],
+      "parameters": {
+        "jsCode": "const result = $input.first().json;\nconst fields = Array.isArray(result.fields) ? result.fields : [];\nconst warnings = Array.isArray(result.warnings) ? result.warnings : [];\nconst confs = fields\n  .map((f) => Number(f.confidence))\n  .filter((c) => Number.isFinite(c));\nconst meanConfidence = confs.length\n  ? Math.round((confs.reduce((a, b) => a + b, 0) / confs.length) * 10000) / 10000\n  : 0;\nconst warningCount = warnings.length;\nconst needsReview = warningCount > 0 || meanConfidence < 0.85;\nconst docType = String(result.doc_type || 'invoice');\nconst rawName = String(result.file || 'document').replace(/[^A-Za-z0-9._-]/g, '_');\nconst stamp = new Date().toISOString().replace(/[:.]/g, '-');\nreturn [\n  {\n    json: {\n      doc_type: docType,\n      doc_type_source: result.doc_type_source || 'auto',\n      file: result.file || 'document',\n      mean_confidence: meanConfidence,\n      warning_count: warningCount,\n      warnings,\n      needs_review: needsReview,\n      row: result.row || {},\n      fields,\n      items: result.items || [],\n      export_filename: `${stamp}_${rawName}.json`,\n      ui_url: $env.DOCUMIND_UI_URL || 'http://localhost:8501'\n    }\n  }\n];"
+      }
+    },
+    {
+      "id": "w1-if-review",
+      "name": "Needs Human Review?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [900, 360],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-needs-review",
+              "leftValue": "={{ $json.needs_review }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "w1-build-alert",
+      "name": "Build Review Alert Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1160, 220],
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconst payload = {\n  event: 'documind_human_review_required',\n  status: 'pending_review',\n  doc_type: item.doc_type,\n  file: item.file,\n  mean_confidence: item.mean_confidence,\n  warning_count: item.warning_count,\n  warnings: item.warnings,\n  review_url: item.ui_url,\n  timestamp: new Date().toISOString(),\n  export_filename: `review_${item.export_filename}`\n};\nreturn [{ json: payload }];"
+      }
+    },
+    {
+      "id": "w1-alert-to-file",
+      "name": "Convert Alert to JSON File",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [1400, 220],
+      "parameters": {
+        "operation": "toJson",
+        "options": {
+          "format": true,
+          "fileName": "={{ $json.export_filename }}"
+        }
+      }
+    },
+    {
+      "id": "w1-write-alert",
+      "name": "Write Review Alert File",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [1640, 220],
+      "parameters": {
+        "operation": "write",
+        "fileName": "={{ '/data/exports/alerts/' + $('Build Review Alert Payload').item.json.export_filename }}",
+        "dataPropertyName": "data",
+        "options": {
+          "createMissingDirectories": true
+        }
+      }
+    },
+    {
+      "id": "w1-if-webhook-review",
+      "name": "Alert Webhook Configured?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1880, 220],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-webhook-set-1",
+              "leftValue": "={{ $env.DOCUMIND_ALERT_WEBHOOK_URL || '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "w1-post-alert",
+      "name": "Send Review Webhook Notification",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2120, 140],
+      "continueOnFail": true,
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.DOCUMIND_ALERT_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Build Review Alert Payload').item.json) }}",
+        "options": {
+          "timeout": 10000
+        }
+      }
+    },
+    {
+      "id": "w1-respond-review",
+      "name": "Respond Pending Review",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [2360, 220],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($('Build Review Alert Payload').item.json) }}",
+        "options": {
+          "responseCode": 202
+        }
+      }
+    },
+    {
+      "id": "w1-switch-type",
+      "name": "Route by Document Type",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [1160, 520],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "invoice",
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.doc_type }}",
+                    "rightValue": "invoice",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "receipt",
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.doc_type }}",
+                    "rightValue": "receipt",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "cheque",
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.doc_type }}",
+                    "rightValue": "cheque",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "contract",
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.doc_type }}",
+                    "rightValue": "contract",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "w1-prepare-export",
+      "name": "Prepare Export Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1440, 520],
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nreturn [\n  {\n    json: {\n      status: 'auto_approved',\n      doc_type: item.doc_type,\n      file: item.file,\n      mean_confidence: item.mean_confidence,\n      warning_count: item.warning_count,\n      row: item.row,\n      items: item.items,\n      export_filename: item.export_filename,\n      export_dir: `${item.doc_type}s`\n    }\n  }\n];"
+      }
+    },
+    {
+      "id": "w1-export-to-file",
+      "name": "Convert Export to JSON File",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [1680, 520],
+      "parameters": {
+        "operation": "toJson",
+        "options": {
+          "format": true,
+          "fileName": "={{ $json.export_filename }}"
+        }
+      }
+    },
+    {
+      "id": "w1-write-export",
+      "name": "Write Exported Document",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [1920, 520],
+      "parameters": {
+        "operation": "write",
+        "fileName": "={{ '/data/exports/' + $('Prepare Export Payload').item.json.export_dir + '/' + $('Prepare Export Payload').item.json.export_filename }}",
+        "dataPropertyName": "data",
+        "options": {
+          "createMissingDirectories": true
+        }
+      }
+    },
+    {
+      "id": "w1-respond-ok",
+      "name": "Respond Auto-Approved",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [2160, 520],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($('Prepare Export Payload').item.json) }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Intake Webhook": {
+      "main": [
+        [
+          {
+            "node": "Extract via DocuMind API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract via DocuMind API": {
+      "main": [
+        [
+          {
+            "node": "Evaluate Confidence & Warnings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluate Confidence & Warnings": {
+      "main": [
+        [
+          {
+            "node": "Needs Human Review?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs Human Review?": {
+      "main": [
+        [
+          {
+            "node": "Build Review Alert Payload",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Route by Document Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Review Alert Payload": {
+      "main": [
+        [
+          {
+            "node": "Convert Alert to JSON File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert Alert to JSON File": {
+      "main": [
+        [
+          {
+            "node": "Write Review Alert File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Review Alert File": {
+      "main": [
+        [
+          {
+            "node": "Alert Webhook Configured?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert Webhook Configured?": {
+      "main": [
+        [
+          {
+            "node": "Send Review Webhook Notification",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Pending Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Review Webhook Notification": {
+      "main": [
+        [
+          {
+            "node": "Respond Pending Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Document Type": {
+      "main": [
+        [
+          {
+            "node": "Prepare Export Payload",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Export Payload",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Export Payload",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Export Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Export Payload": {
+      "main": [
+        [
+          {
+            "node": "Convert Export to JSON File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert Export to JSON File": {
+      "main": [
+        [
+          {
+            "node": "Write Exported Document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Exported Document": {
+      "main": [
+        [
+          {
+            "node": "Respond Auto-Approved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

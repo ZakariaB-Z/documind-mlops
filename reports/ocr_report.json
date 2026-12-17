@@ -1,0 +1,968 @@
+{
+  "tesseract": {
+    "all": {
+      "n": 3200,
+      "cer": 0.4157,
+      "wer": 0.5119,
+      "exact": 0.4662
+    },
+    "sources": {
+      "cheques": {
+        "all": {
+          "n": 800,
+          "cer": 0.0314,
+          "wer": 0.0734,
+          "exact": 0.87
+        },
+        "kinds": {
+          "account_number": {
+            "n": 88,
+            "cer": 0.0,
+            "wer": 0.0,
+            "exact": 1.0
+          },
+          "amount_digits": {
+            "n": 88,
+            "cer": 0.0432,
+            "wer": 0.1862,
+            "exact": 0.75
+          },
+          "amount_words": {
+            "n": 72,
+            "cer": 0.1062,
+            "wer": 0.1794,
+            "exact": 0.5694
+          },
+          "bank_name": {
+            "n": 85,
+            "cer": 0.0065,
+            "wer": 0.0408,
+            "exact": 0.8824
+          },
+          "cheque_number": {
+            "n": 87,
+            "cer": 0.0,
+            "wer": 0.0,
+            "exact": 1.0
+          },
+          "date": {
+            "n": 84,
+            "cer": 0.0036,
+            "wer": 0.0238,
+            "exact": 0.9762
+          },
+          "micr_line": {
+            "n": 102,
+            "cer": 0.0146,
+            "wer": 0.0425,
+            "exact": 0.9118
+          },
+          "payee": {
+            "n": 94,
+            "cer": 0.0096,
+            "wer": 0.0676,
+            "exact": 0.8617
+          },
+          "place": {
+            "n": 100,
+            "cer": 0.0277,
+            "wer": 0.18,
+            "exact": 0.83
+          }
+        }
+      },
+      "contracts": {
+        "all": {
+          "n": 800,
+          "cer": 0.0732,
+          "wer": 0.3662,
+          "exact": 0.2188
+        },
+        "kinds": {
+          "amount": {
+            "n": 63,
+            "cer": 0.0746,
+            "wer": 0.1832,
+            "exact": 0.6984
+          },
+          "amount_words": {
+            "n": 51,
+            "cer": 0.0536,
+            "wer": 0.3511,
+            "exact": 0.0
+          },
+          "borrower_address": {
+            "n": 48,
+            "cer": 0.0496,
+            "wer": 0.2311,
+            "exact": 0.125
+          },
+          "borrower_id": {
+            "n": 51,
+            "cer": 0.1937,
+            "wer": 1.0784,
+            "exact": 0.0
+          },
+          "borrower_name": {
+            "n": 41,
+            "cer": 0.1331,
+            "wer": 0.6988,
+            "exact": 0.0
+          },
+          "contract_date": {
+            "n": 53,
+            "cer": 0.0119,
+            "wer": 0.045,
+            "exact": 0.9057
+          },
+          "contract_number": {
+            "n": 54,
+            "cer": 0.0433,
+            "wer": 0.4815,
+            "exact": 0.5556
+          },
+          "duration": {
+            "n": 50,
+            "cer": 0.1799,
+            "wer": 0.59,
+            "exact": 0.0
+          },
+          "first_payment_date": {
+            "n": 52,
+            "cer": 0.0906,
+            "wer": 0.4911,
+            "exact": 0.0
+          },
+          "iban": {
+            "n": 50,
+            "cer": 0.038,
+            "wer": 0.1841,
+            "exact": 0.1
+          },
+          "interest_rate": {
+            "n": 41,
+            "cer": 0.204,
+            "wer": 0.4512,
+            "exact": 0.3659
+          },
+          "lender_name": {
+            "n": 45,
+            "cer": 0.0369,
+            "wer": 0.2109,
+            "exact": 0.4222
+          },
+          "monthly_payment": {
+            "n": 44,
+            "cer": 0.0967,
+            "wer": 0.419,
+            "exact": 0.1818
+          },
+          "place": {
+            "n": 45,
+            "cer": 0.275,
+            "wer": 1.3111,
+            "exact": 0.0
+          },
+          "signing_date": {
+            "n": 62,
+            "cer": 0.1233,
+            "wer": 0.6452,
+            "exact": 0.0
+          },
+          "title": {
+            "n": 50,
+            "cer": 0.0379,
+            "wer": 0.25,
+            "exact": 0.0
+          }
+        }
+      },
+      "fatura": {
+        "all": {
+          "n": 800,
+          "cer": 0.9679,
+          "wer": 1.0224,
+          "exact": 0.0013
+        },
+        "kinds": {
+          "AMOUNT_DUE": {
+            "n": 21,
+            "cer": 0.9896,
+            "wer": 1.0952,
+            "exact": 0.0
+          },
+          "CONDITIONS": {
+            "n": 32,
+            "cer": 0.9578,
+            "wer": 0.9896,
+            "exact": 0.0
+          },
+          "DATE": {
+            "n": 44,
+            "cer": 0.9432,
+            "wer": 1.0092,
+            "exact": 0.0
+          },
+          "DISCOUNT": {
+            "n": 42,
+            "cer": 0.972,
+            "wer": 1.0714,
+            "exact": 0.0
+          },
+          "DUE_DATE": {
+            "n": 43,
+            "cer": 0.9736,
+            "wer": 1.0,
+            "exact": 0.0
+          },
+          "GSTIN": {
+            "n": 34,
+            "cer": 1.0073,
+            "wer": 1.1139,
+            "exact": 0.0
+          },
+          "GSTIN_BUYER": {
+            "n": 14,
+            "cer": 0.9607,
+            "wer": 1.0833,
+            "exact": 0.0
+          },
+          "GSTIN_SELLER": {
+            "n": 26,
+            "cer": 0.9765,
+            "wer": 1.1765,
+            "exact": 0.0
+          },
+          "GST_1": {
+            "n": 8,
+            "cer": 1.0714,
+            "wer": 1.0,
+            "exact": 0.0
+          },
+          "GST_12": {
+            "n": 4,
+            "cer": 0.9077,
+            "wer": 1.0833,
+            "exact": 0.0
+          },
+          "GST_18": {
+            "n": 20,
+            "cer": 1.0,
+            "wer": 1.0,
+            "exact": 0.0
+          },
+          "GST_20": {
+            "n": 8,
+            "cer": 1.1615,
+            "wer": 1.0,
+            "exact": 0.0
+          },
+          "GST_5": {
+            "n": 8,
+            "cer": 0.9831,
+            "wer": 1.0,
+            "exact": 0.0
+          },
+          "GST_7": {
+            "n": 5,
+            "cer": 1.0,
+            "wer": 1.0,
+            "exact": 0.0
+          },
+          "GST_9": {
+            "n": 10,
+            "cer": 1.0,
+            "wer": 1.0,
+            "exact": 0.0
+          },
+          "NOTE": {
+            "n": 41,
+            "cer": 0.9464,
+            "wer": 1.0,
+            "exact": 0.0
+          },
+          "NUMBER": {
+            "n": 48,
+            "cer": 0.9662,
+            "wer": 1.0278,
+            "exact": 0.0
+          },
+          "PO_NUMBER": {
+            "n": 35,
+            "cer": 0.9736,
+            "wer": 1.0,
+            "exact": 0.0
+          },
+          "SELLER_ADDRESS": {
+            "n": 44,
+            "cer": 0.9765,
+            "wer": 1.0,
+            "exact": 0.0
+          },
+          "SELLER_EMAIL": {
+            "n": 45,
+            "cer": 0.9587,
+            "wer": 1.4667,
+            "exact": 0.0
+          },
+          "SELLER_NAME": {
+            "n": 34,
+            "cer": 0.9659,
+            "wer": 1.0222,
+            "exact": 0.0
+          },
+          "SELLER_SITE": {
+            "n": 32,
+            "cer": 0.9589,
+            "wer": 1.5312,
+            "exact": 0.0
+          },
+          "SUB_TOTAL": {
+            "n": 41,
+            "cer": 0.966,
+            "wer": 1.0,
+            "exact": 0.0
+          },
+          "TAX": {
+            "n": 39,
+            "cer": 0.9636,
+            "wer": 1.0,
+            "exact": 0.0
+          },
+          "TITLE": {
+            "n": 43,
+            "cer": 0.9961,
+            "wer": 1.0,
+            "exact": 0.0
+          },
+          "TOTAL": {
+            "n": 47,
+            "cer": 0.9337,
+            "wer": 0.9744,
+            "exact": 0.0213
+          },
+          "TOTAL_WORDS": {
+            "n": 32,
+            "cer": 0.9661,
+            "wer": 1.0,
+            "exact": 0.0
+          }
+        }
+      },
+      "receipts": {
+        "all": {
+          "n": 800,
+          "cer": 0.0948,
+          "wer": 0.1977,
+          "exact": 0.775
+        },
+        "kinds": {
+          "address": {
+            "n": 50,
+            "cer": 0.0623,
+            "wer": 0.1875,
+            "exact": 0.6
+          },
+          "date": {
+            "n": 59,
+            "cer": 0.0525,
+            "wer": 0.1695,
+            "exact": 0.8305
+          },
+          "item_name": {
+            "n": 68,
+            "cer": 0.0694,
+            "wer": 0.1875,
+            "exact": 0.7059
+          },
+          "item_price": {
+            "n": 64,
+            "cer": 0.0178,
+            "wer": 0.1094,
+            "exact": 0.9219
+          },
+          "item_qty": {
+            "n": 70,
+            "cer": 0.3714,
+            "wer": 0.2714,
+            "exact": 0.7429
+          },
+          "payment_method": {
+            "n": 60,
+            "cer": 0.0338,
+            "wer": 0.2157,
+            "exact": 0.65
+          },
+          "phone": {
+            "n": 59,
+            "cer": 0.063,
+            "wer": 0.0949,
+            "exact": 0.7966
+          },
+          "receipt_number": {
+            "n": 63,
+            "cer": 0.0121,
+            "wer": 0.0794,
+            "exact": 0.9206
+          },
+          "store_name": {
+            "n": 57,
+            "cer": 0.4087,
+            "wer": 0.6214,
+            "exact": 0.2632
+          },
+          "subtotal": {
+            "n": 72,
+            "cer": 0.0509,
+            "wer": 0.1806,
+            "exact": 0.875
+          },
+          "tax": {
+            "n": 59,
+            "cer": 0.0183,
+            "wer": 0.1695,
+            "exact": 0.8983
+          },
+          "time": {
+            "n": 68,
+            "cer": 0.0437,
+            "wer": 0.1324,
+            "exact": 0.8824
+          },
+          "total": {
+            "n": 51,
+            "cer": 0.0176,
+            "wer": 0.0633,
+            "exact": 0.9216
+          }
+        }
+      }
+    }
+  },
+  "trocr": {
+    "all": {
+      "n": 3200,
+      "cer": 0.4168,
+      "wer": 0.5293,
+      "exact": 0.3356
+    },
+    "sources": {
+      "cheques": {
+        "all": {
+          "n": 800,
+          "cer": 0.2942,
+          "wer": 0.5128,
+          "exact": 0.2762
+        },
+        "kinds": {
+          "account_number": {
+            "n": 88,
+            "cer": 0.3789,
+            "wer": 0.5265,
+            "exact": 0.0
+          },
+          "amount_digits": {
+            "n": 88,
+            "cer": 0.1446,
+            "wer": 0.3724,
+            "exact": 0.5795
+          },
+          "amount_words": {
+            "n": 72,
+            "cer": 0.3007,
+            "wer": 0.4462,
+            "exact": 0.0278
+          },
+          "bank_name": {
+            "n": 85,
+            "cer": 0.3729,
+            "wer": 0.4,
+            "exact": 0.2353
+          },
+          "cheque_number": {
+            "n": 87,
+            "cer": 0.2287,
+            "wer": 0.4828,
+            "exact": 0.0575
+          },
+          "date": {
+            "n": 84,
+            "cer": 0.3619,
+            "wer": 0.9524,
+            "exact": 0.0476
+          },
+          "micr_line": {
+            "n": 102,
+            "cer": 0.2692,
+            "wer": 0.9281,
+            "exact": 0.0
+          },
+          "payee": {
+            "n": 94,
+            "cer": 0.3037,
+            "wer": 0.3188,
+            "exact": 0.4468
+          },
+          "place": {
+            "n": 100,
+            "cer": 0.0138,
+            "wer": 0.03,
+            "exact": 0.97
+          }
+        }
+      },
+      "contracts": {
+        "all": {
+          "n": 800,
+          "cer": 0.2895,
+          "wer": 0.4241,
+          "exact": 0.3125
+        },
+        "kinds": {
+          "amount": {
+            "n": 63,
+            "cer": 0.2661,
+            "wer": 0.5267,
+            "exact": 0.3333
+          },
+          "amount_words": {
+            "n": 51,
+            "cer": 0.2857,
+            "wer": 0.3969,
+            "exact": 0.1176
+          },
+          "borrower_address": {
+            "n": 48,
+            "cer": 0.2346,
+            "wer": 0.3655,
+            "exact": 0.1667
+          },
+          "borrower_id": {
+            "n": 51,
+            "cer": 0.1396,
+            "wer": 0.6667,
+            "exact": 0.3333
+          },
+          "borrower_name": {
+            "n": 41,
+            "cer": 0.251,
+            "wer": 0.3133,
+            "exact": 0.4878
+          },
+          "contract_date": {
+            "n": 53,
+            "cer": 0.313,
+            "wer": 0.5225,
+            "exact": 0.1132
+          },
+          "contract_number": {
+            "n": 54,
+            "cer": 0.3687,
+            "wer": 1.0,
+            "exact": 0.0
+          },
+          "duration": {
+            "n": 50,
+            "cer": 0.1311,
+            "wer": 0.18,
+            "exact": 0.8
+          },
+          "first_payment_date": {
+            "n": 52,
+            "cer": 0.2242,
+            "wer": 0.3661,
+            "exact": 0.2692
+          },
+          "iban": {
+            "n": 50,
+            "cer": 0.343,
+            "wer": 0.4381,
+            "exact": 0.04
+          },
+          "interest_rate": {
+            "n": 41,
+            "cer": 0.088,
+            "wer": 0.1341,
+            "exact": 0.7317
+          },
+          "lender_name": {
+            "n": 45,
+            "cer": 0.3575,
+            "wer": 0.3438,
+            "exact": 0.3111
+          },
+          "monthly_payment": {
+            "n": 44,
+            "cer": 0.3297,
+            "wer": 0.4095,
+            "exact": 0.2955
+          },
+          "place": {
+            "n": 45,
+            "cer": 0.0536,
+            "wer": 0.1111,
+            "exact": 0.8889
+          },
+          "signing_date": {
+            "n": 62,
+            "cer": 0.2493,
+            "wer": 0.3871,
+            "exact": 0.3065
+          },
+          "title": {
+            "n": 50,
+            "cer": 0.4226,
+            "wer": 0.64,
+            "exact": 0.0
+          }
+        }
+      },
+      "fatura": {
+        "all": {
+          "n": 800,
+          "cer": 0.6342,
+          "wer": 0.6923,
+          "exact": 0.1425
+        },
+        "kinds": {
+          "AMOUNT_DUE": {
+            "n": 21,
+            "cer": 0.8385,
+            "wer": 0.9286,
+            "exact": 0.0
+          },
+          "CONDITIONS": {
+            "n": 32,
+            "cer": 0.3086,
+            "wer": 0.3125,
+            "exact": 0.6875
+          },
+          "DATE": {
+            "n": 44,
+            "cer": 0.7664,
+            "wer": 0.8349,
+            "exact": 0.0
+          },
+          "DISCOUNT": {
+            "n": 42,
+            "cer": 0.5868,
+            "wer": 0.8413,
+            "exact": 0.0
+          },
+          "DUE_DATE": {
+            "n": 43,
+            "cer": 0.7696,
+            "wer": 0.7907,
+            "exact": 0.0
+          },
+          "GSTIN": {
+            "n": 34,
+            "cer": 0.6082,
+            "wer": 0.6962,
+            "exact": 0.0294
+          },
+          "GSTIN_BUYER": {
+            "n": 14,
+            "cer": 0.1574,
+            "wer": 0.3333,
+            "exact": 0.7143
+          },
+          "GSTIN_SELLER": {
+            "n": 26,
+            "cer": 0.2047,
+            "wer": 0.2059,
+            "exact": 0.6538
+          },
+          "GST_1": {
+            "n": 8,
+            "cer": 0.2768,
+            "wer": 0.4167,
+            "exact": 0.0
+          },
+          "GST_12": {
+            "n": 4,
+            "cer": 0.2615,
+            "wer": 0.3333,
+            "exact": 0.0
+          },
+          "GST_18": {
+            "n": 20,
+            "cer": 0.997,
+            "wer": 1.0,
+            "exact": 0.0
+          },
+          "GST_20": {
+            "n": 8,
+            "cer": 0.5154,
+            "wer": 0.7083,
+            "exact": 0.0
+          },
+          "GST_5": {
+            "n": 8,
+            "cer": 1.1356,
+            "wer": 1.0,
+            "exact": 0.0
+          },
+          "GST_7": {
+            "n": 5,
+            "cer": 1.1467,
+            "wer": 1.0,
+            "exact": 0.0
+          },
+          "GST_9": {
+            "n": 10,
+            "cer": 1.1126,
+            "wer": 1.0,
+            "exact": 0.0
+          },
+          "NOTE": {
+            "n": 41,
+            "cer": 0.4122,
+            "wer": 0.4489,
+            "exact": 0.4634
+          },
+          "NUMBER": {
+            "n": 48,
+            "cer": 0.8471,
+            "wer": 0.8889,
+            "exact": 0.0
+          },
+          "PO_NUMBER": {
+            "n": 35,
+            "cer": 0.789,
+            "wer": 0.6571,
+            "exact": 0.0
+          },
+          "SELLER_ADDRESS": {
+            "n": 44,
+            "cer": 0.7308,
+            "wer": 0.8043,
+            "exact": 0.1364
+          },
+          "SELLER_EMAIL": {
+            "n": 45,
+            "cer": 0.6765,
+            "wer": 1.3333,
+            "exact": 0.3333
+          },
+          "SELLER_NAME": {
+            "n": 34,
+            "cer": 1.1412,
+            "wer": 1.0778,
+            "exact": 0.0294
+          },
+          "SELLER_SITE": {
+            "n": 32,
+            "cer": 0.4147,
+            "wer": 0.875,
+            "exact": 0.5625
+          },
+          "SUB_TOTAL": {
+            "n": 41,
+            "cer": 0.6576,
+            "wer": 0.7073,
+            "exact": 0.0
+          },
+          "TAX": {
+            "n": 39,
+            "cer": 0.667,
+            "wer": 0.859,
+            "exact": 0.0
+          },
+          "TITLE": {
+            "n": 43,
+            "cer": 1.3894,
+            "wer": 1.0704,
+            "exact": 0.1163
+          },
+          "TOTAL": {
+            "n": 47,
+            "cer": 0.656,
+            "wer": 0.6923,
+            "exact": 0.0
+          },
+          "TOTAL_WORDS": {
+            "n": 32,
+            "cer": 0.6178,
+            "wer": 0.7227,
+            "exact": 0.0
+          }
+        }
+      },
+      "receipts": {
+        "all": {
+          "n": 800,
+          "cer": 0.2133,
+          "wer": 0.3214,
+          "exact": 0.6112
+        },
+        "kinds": {
+          "address": {
+            "n": 50,
+            "cer": 0.4286,
+            "wer": 0.5687,
+            "exact": 0.1
+          },
+          "date": {
+            "n": 59,
+            "cer": 0.3593,
+            "wer": 0.9492,
+            "exact": 0.0508
+          },
+          "item_name": {
+            "n": 68,
+            "cer": 0.2765,
+            "wer": 0.375,
+            "exact": 0.4412
+          },
+          "item_price": {
+            "n": 64,
+            "cer": 0.0,
+            "wer": 0.0,
+            "exact": 1.0
+          },
+          "item_qty": {
+            "n": 70,
+            "cer": 0.0,
+            "wer": 0.0,
+            "exact": 1.0
+          },
+          "payment_method": {
+            "n": 60,
+            "cer": 0.0292,
+            "wer": 0.0392,
+            "exact": 0.9333
+          },
+          "phone": {
+            "n": 59,
+            "cer": 0.3947,
+            "wer": 0.3831,
+            "exact": 0.0
+          },
+          "receipt_number": {
+            "n": 63,
+            "cer": 0.1643,
+            "wer": 0.5714,
+            "exact": 0.4286
+          },
+          "store_name": {
+            "n": 57,
+            "cer": 0.2158,
+            "wer": 0.3571,
+            "exact": 0.3333
+          },
+          "subtotal": {
+            "n": 72,
+            "cer": 0.0069,
+            "wer": 0.0139,
+            "exact": 0.9861
+          },
+          "tax": {
+            "n": 59,
+            "cer": 0.0,
+            "wer": 0.0,
+            "exact": 1.0
+          },
+          "time": {
+            "n": 68,
+            "cer": 0.1117,
+            "wer": 0.2353,
+            "exact": 0.7647
+          },
+          "total": {
+            "n": 51,
+            "cer": 0.1335,
+            "wer": 0.2532,
+            "exact": 0.6471
+          }
+        }
+      }
+    }
+  },
+  "worst": [
+    {
+      "cer": 2.571,
+      "source": "fatura",
+      "kind": "TITLE",
+      "truth": "INVOICE",
+      "read": "GSTIN 336SPTNO37LG120"
+    },
+    {
+      "cer": 2.571,
+      "source": "fatura",
+      "kind": "TITLE",
+      "truth": "INVOICE",
+      "read": "GSTIN 336SPTNO37LG120"
+    },
+    {
+      "cer": 2.571,
+      "source": "fatura",
+      "kind": "TITLE",
+      "truth": "INVOICE",
+      "read": "GSTIN 336SPTNO37LG120"
+    },
+    {
+      "cer": 2.571,
+      "source": "fatura",
+      "kind": "TITLE",
+      "truth": "INVOICE",
+      "read": "GSTIN 336SPTNO37LG120"
+    },
+    {
+      "cer": 2.571,
+      "source": "fatura",
+      "kind": "TITLE",
+      "truth": "INVOICE",
+      "read": "GSTIN 336SPTNO37LG120"
+    },
+    {
+      "cer": 2.571,
+      "source": "fatura",
+      "kind": "TITLE",
+      "truth": "INVOICE",
+      "read": "GSTIN 336SPTNO37LG120"
+    },
+    {
+      "cer": 2.571,
+      "source": "fatura",
+      "kind": "TITLE",
+      "truth": "INVOICE",
+      "read": "GSTIN 336SPTNO37LG120"
+    },
+    {
+      "cer": 2.571,
+      "source": "fatura",
+      "kind": "TITLE",
+      "truth": "INVOICE",
+      "read": "GSTIN 336SPTNO37LG120"
+    },
+    {
+      "cer": 2.571,
+      "source": "fatura",
+      "kind": "TITLE",
+      "truth": "INVOICE",
+      "read": "GSTIN 336SPTNO37LG120"
+    },
+    {
+      "cer": 2.571,
+      "source": "fatura",
+      "kind": "TITLE",
+      "truth": "INVOICE",
+      "read": "GSTIN 336SPTNO37LG120"
+    },
+    {
+      "cer": 2.571,
+      "source": "fatura",
+      "kind": "TITLE",
+      "truth": "INVOICE",
+      "read": "GSTIN 336SPTNO37LG120"
+    },
+    {
+      "cer": 2.571,
+      "source": "fatura",
+      "kind": "TITLE",
+      "truth": "INVOICE",
+      "read": "GSTIN 336SPTNO37LG120"
+    }
+  ]
+}

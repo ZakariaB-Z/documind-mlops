@@ -1,0 +1,10 @@
+Prepared 10000 pictures in 66s -> data/processed/receipts_yolo
+
+train   8000 pictures  244543 boxes (30.57 per picture)  {'store_name': 8000, 'address': 16000, 'phone': 8000, 'date': 8000, 'time': 8000, 'receipt_number': 8000, 'item_name': 52181, 'item_qty': 52181, 'item_price': 52181, 'subtotal': 8000, 'tax': 8000, 'total': 8000, 'payment_method': 8000}
+val     1000 pictures   30590 boxes (30.59 per picture)  {'store_name': 1000, 'address': 2000, 'phone': 1000, 'date': 1000, 'time': 1000, 'receipt_number': 1000, 'item_name': 6530, 'item_qty': 6530, 'item_price': 6530, 'subtotal': 1000, 'tax': 1000, 'total': 1000, 'payment_method': 1000}
+test    1000 pictures   30755 boxes (30.75 per picture)  {'store_name': 1000, 'address': 2000, 'phone': 1000, 'date': 1000, 'time': 1000, 'receipt_number': 1000, 'item_name': 6585, 'item_qty': 6585, 'item_price': 6585, 'subtotal': 1000, 'tax': 1000, 'total': 1000, 'payment_method': 1000}
+[train]    303 x resized
+[train]      1 x small overflow clipped   e.g. ['receipt_002572']
+[val]     41 x resized
+[test]     42 x resized
+WARNING 150 group(s) of identical pictures (402 files) appear in more than one split, e.g. train/receipt_000016, train/receipt_004767, val/receipt_008408; train/receipt_000205, train/receipt_003599, train/receipt_006602, test/receipt_009516. The val/test scores would be too good: keep each picture in ONE split.

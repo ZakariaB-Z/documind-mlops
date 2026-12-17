@@ -1,0 +1,323 @@
+{
+  "name": "DocuMind 02 - Health & Drift Monitoring Alert",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "02-documind-health-drift-v1",
+  "tags": [
+    {
+      "name": "documind"
+    },
+    {
+      "name": "mlops"
+    },
+    {
+      "name": "monitoring"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "w2-note-1",
+      "name": "Monitoring Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [140, 80],
+      "parameters": {
+        "content": "## DocuMind 02: Hourly Health & Drift Watchdog\n1. Runs hourly (or manually)\n2. Checks FastAPI `GET /health` (API, PostgreSQL, models)\n3. Checks `GET /monitoring/drift` (PSI / KS / Chi2 statistical shift)\n4. Writes an incident artifact in `/data/exports/alerts/` and alerts `$env.DOCUMIND_ALERT_WEBHOOK_URL` when unhealthy or drifted",
+        "height": 190,
+        "width": 520,
+        "color": 6
+      }
+    },
+    {
+      "id": "w2-schedule",
+      "name": "Hourly Monitoring Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [180, 320],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "w2-manual",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [180, 480],
+      "parameters": {}
+    },
+    {
+      "id": "w2-health",
+      "name": "Check API Health",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 400],
+      "continueOnFail": true,
+      "parameters": {
+        "method": "GET",
+        "url": "={{ ($env.DOCUMIND_API_URL || 'http://api:8000') + '/health' }}",
+        "options": {
+          "timeout": 10000
+        }
+      }
+    },
+    {
+      "id": "w2-drift",
+      "name": "Check Statistical Drift",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, 400],
+      "continueOnFail": true,
+      "parameters": {
+        "method": "GET",
+        "url": "={{ ($env.DOCUMIND_API_URL || 'http://api:8000') + '/monitoring/drift' }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "w2-evaluate",
+      "name": "Evaluate SLA & Drift Severity",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [920, 400],
+      "parameters": {
+        "jsCode": "const health = $('Check API Health').item.json || {};\nconst drift = $input.first().json || {};\nconst issues = [];\n\nif (health.error || health.status !== 'ok') {\n  issues.push(`api_unhealthy: ${health.error || health.status || 'unknown'}`);\n}\nif (health.database && health.database !== 'ok') {\n  issues.push(`database_${health.database}`);\n}\nif (health.models && Object.values(health.models).some((v) => v === false)) {\n  const missing = Object.entries(health.models)\n    .filter(([, ok]) => !ok)\n    .map(([name]) => name);\n  issues.push(`missing_models: ${missing.join(', ')}`);\n}\n\nconst driftStatus = String(drift.overall_status || 'unknown');\nif (drift.error) {\n  issues.push(`drift_endpoint_error: ${drift.error}`);\n} else if (driftStatus === 'warning' || driftStatus === 'critical') {\n  issues.push(`data_drift_${driftStatus}: score=${drift.drift_score} (${drift.drifted_features}/${drift.total_features})`);\n}\n\nconst stamp = new Date().toISOString().replace(/[:.]/g, '-');\nreturn [\n  {\n    json: {\n      alert_required: issues.length > 0,\n      severity: driftStatus === 'critical' || health.status !== 'ok' ? 'critical' : (issues.length ? 'warning' : 'ok'),\n      issues,\n      health_status: health.status || 'unreachable',\n      database_status: health.database || 'unknown',\n      drift_status: driftStatus,\n      drift_score: drift.drift_score ?? 0,\n      recommended_action: drift.recommended_action || 'Check API & logs',\n      playbook_cmd: 'python scripts/drift_report.py',\n      alert_filename: `mlops_alert_${stamp}.json`,\n      checked_at: new Date().toISOString()\n    }\n  }\n];"
+      }
+    },
+    {
+      "id": "w2-if-alert",
+      "name": "Alert Required?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1160, 400],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-alert-req",
+              "leftValue": "={{ $json.alert_required }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "w2-to-file",
+      "name": "Convert Incident to JSON",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [1400, 320],
+      "parameters": {
+        "operation": "toJson",
+        "options": {
+          "format": true,
+          "fileName": "={{ $json.alert_filename }}"
+        }
+      }
+    },
+    {
+      "id": "w2-write-alert",
+      "name": "Write Incident Artifact",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [1640, 320],
+      "parameters": {
+        "operation": "write",
+        "fileName": "={{ '/data/exports/alerts/' + $('Evaluate SLA & Drift Severity').item.json.alert_filename }}",
+        "dataPropertyName": "data",
+        "options": {
+          "createMissingDirectories": true
+        }
+      }
+    },
+    {
+      "id": "w2-if-webhook",
+      "name": "Alert Webhook Configured?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1880, 320],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-webhook-set-2",
+              "leftValue": "={{ $env.DOCUMIND_ALERT_WEBHOOK_URL || '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "w2-send-webhook",
+      "name": "Send MLOps Alert Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2120, 260],
+      "continueOnFail": true,
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.DOCUMIND_ALERT_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Evaluate SLA & Drift Severity').item.json) }}",
+        "options": {
+          "timeout": 10000
+        }
+      }
+    },
+    {
+      "id": "w2-noop",
+      "name": "Healthy - No Alert Needed",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [1400, 500],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Hourly Monitoring Schedule": {
+      "main": [
+        [
+          {
+            "node": "Check API Health",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Check API Health",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check API Health": {
+      "main": [
+        [
+          {
+            "node": "Check Statistical Drift",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Statistical Drift": {
+      "main": [
+        [
+          {
+            "node": "Evaluate SLA & Drift Severity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluate SLA & Drift Severity": {
+      "main": [
+        [
+          {
+            "node": "Alert Required?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert Required?": {
+      "main": [
+        [
+          {
+            "node": "Convert Incident to JSON",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Healthy - No Alert Needed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert Incident to JSON": {
+      "main": [
+        [
+          {
+            "node": "Write Incident Artifact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Incident Artifact": {
+      "main": [
+        [
+          {
+            "node": "Alert Webhook Configured?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert Webhook Configured?": {
+      "main": [
+        [
+          {
+            "node": "Send MLOps Alert Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  }
+}
