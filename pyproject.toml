@@ -73,6 +73,7 @@ target-version = ["py311"]
 line-length = 120
 target-version = "py311"
 src = ["src", "tests", "scripts"]
+extend-exclude = ["notebooks"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "S102", "S301", "S307", "S324", "S506"]
