@@ -36,8 +36,10 @@ async def lifespan(_app: FastAPI):
             f"WARNING: PostgreSQL is not reachable ({type(exc).__name__}). "
             "Check DATABASE_URL and that the server is running (docker compose up -d)."
         )
-    yield
-    accounts.close_db()
+    try:
+        yield
+    finally:
+        accounts.close_db()
 
 
 def get_document_service(request: Request) -> DocumentExtractionService:

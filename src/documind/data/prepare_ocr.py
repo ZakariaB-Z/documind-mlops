@@ -28,6 +28,7 @@ from PIL import Image, ImageDraw
 from ..config import PROCESSED_DIR, RAW_DIR, REPORTS_DIR
 from ..ocr.crops import SPLITS, Crop, fatura_crops, generated_crops
 from ..ocr.metrics import summarize
+from ..path_safety import safe_child_path, safe_path, validate_split
 from .prepare_cheques import find_raw_cheques
 from .prepare_contracts import find_raw_contracts
 from .prepare_receipts import find_raw_receipts
@@ -90,6 +91,7 @@ def cap_balanced(crops: list[Crop], cap: int, rng: random.Random) -> list[Crop]:
 
 def save_crops(crops: list[Crop], out: Path, pad: int) -> list[dict]:
     """Cut and save the crops (every picture is opened once). Returns the label rows."""
+    out_dir = safe_path(out)
     by_image = defaultdict(list)
     for n, c in enumerate(crops):
         by_image[c.image].append((n, c))
@@ -111,9 +113,9 @@ def save_crops(crops: list[Crop], out: Path, pad: int) -> list[dict]:
                     continue
                 counter[(c.split, c.source)] += 1
                 name = f"{c.source}_{counter[(c.split, c.source)]:06d}.png"
-                folder = out / c.split / "images"
+                folder = safe_child_path(out_dir, validate_split(c.split), "images")
                 folder.mkdir(parents=True, exist_ok=True)
-                crop.save(folder / name, optimize=False, compress_level=1)
+                crop.save(safe_child_path(folder, name), optimize=False, compress_level=1)
                 rows.append(
                     {"split": c.split, "file": f"images/{name}", "text": c.text, "source": c.source, "kind": c.kind}
                 )
@@ -276,11 +278,11 @@ def build_parser() -> argparse.ArgumentParser:
 def main() -> None:
     a = build_parser().parse_args()
     st = run(
-        Path(a.out),
+        safe_path(a.out),
         [s for s in a.sources.split(",") if s],
-        a.receipts and Path(a.receipts),
-        a.cheques and Path(a.cheques),
-        a.fatura and Path(a.fatura),
+        safe_path(a.receipts) if a.receipts else None,
+        safe_path(a.cheques) if a.cheques else None,
+        safe_path(a.fatura) if a.fatura else None,
         a.max_per_source,
         a.max_eval_per_source,
         a.pad,
@@ -288,7 +290,7 @@ def main() -> None:
         a.check,
         a.fatura_mode,
         not a.no_fatura_colored,
-        contracts=a.contracts and Path(a.contracts),
+        contracts=safe_path(a.contracts) if a.contracts else None,
     )
     print(f"\nWritten to {a.out} in {st['seconds']} s")
     for k, n in st["counts"].items():

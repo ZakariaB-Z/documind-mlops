@@ -33,7 +33,6 @@ import os
 import re
 import unicodedata
 from collections import Counter
-from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -251,6 +250,7 @@ def render_clean(words: list[dict], size: tuple[int, int]) -> Image.Image:
 def main() -> None:
     import cv2
     from ..config import OCR_LANG, OCR_PSM, REPORTS_DIR
+    from ..path_safety import safe_child_path, safe_path
     from ..preprocessing import preprocess, read_image
     from ..preprocessing.canonical import canonicalize
     from . import run_ocr
@@ -262,15 +262,16 @@ def main() -> None:
     ap.add_argument("--lang", default=OCR_LANG)
     ap.add_argument("--psm", type=int, default=OCR_PSM)
     a = ap.parse_args()
-    out = Path(a.out)
+    pic = safe_path(a.picture)
+    out = safe_path(a.out)
     out.mkdir(parents=True, exist_ok=True)
 
-    img = read_image(a.picture)
+    img = read_image(str(pic))
     canon = canonicalize(img, a.doc)
     print(
         f"Stage A: steps = {canon.steps or 'none (already in training form)'}; {img.shape[1]}x{img.shape[0]} -> {canon.image.shape[1]}x{canon.image.shape[0]}"
     )
-    cv2.imencode(".png", canon.image)[1].tofile(str(out / "1_canonical.png"))
+    cv2.imencode(".png", canon.image)[1].tofile(str(safe_child_path(out, "1_canonical.png")))
     prep = preprocess(canon.image)
     raw = run_ocr(prep.image, scale=prep.scale, lang=a.lang, psm=a.psm)
     words = reconstruct_words(prep.image, raw, prep.scale)
@@ -283,12 +284,12 @@ def main() -> None:
     for before, after in changed[:15]:
         print(f"    {before!r} -> {after!r}")
     page = render_clean(words, (canon.image.shape[1], canon.image.shape[0]))
-    page.save(out / "2_rebuilt.png")
+    page.save(safe_child_path(out, "2_rebuilt.png"))
     both = Image.new("RGB", (canon.image.shape[1] * 2, canon.image.shape[0]), "white")
     both.paste(Image.fromarray(canon.image[:, :, ::-1]), (0, 0))
     both.paste(page, (canon.image.shape[1], 0))
-    both.save(out / "3_side_by_side.png")
-    (out / "words.json").write_text(json.dumps(words, indent=1, ensure_ascii=False), encoding="utf-8")
+    both.save(safe_child_path(out, "3_side_by_side.png"))
+    safe_child_path(out, "words.json").write_text(json.dumps(words, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"Saved in {out}: 1_canonical.png, 2_rebuilt.png, 3_side_by_side.png, words.json")
 
 

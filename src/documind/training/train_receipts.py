@@ -30,6 +30,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from ..config import MODELS_DIR, PROCESSED_DIR, REPORTS_DIR
+from ..path_safety import safe_path
 from .receipts_eval import found_rates
 
 DATA_YAML = PROCESSED_DIR / "receipts_yolo" / "data.yaml"
@@ -153,16 +154,17 @@ def evaluate(
     weights: Path = MODEL_OUT, data: Path = DATA_YAML, imgsz: int = 960, device=None, profile: Profile | None = None
 ) -> list[dict]:
     """Score on val and test. `test` was never used for training or for choosing the best epoch: it is the honest number."""
+    data_path = safe_path(data)
     YOLO = _yolo()
     yolo = YOLO(str(weights))
-    wanted = {s for s in ("val", "test") if f"\n{s}:" in "\n" + Path(data).read_text(encoding="utf-8")}
+    wanted = {s for s in ("val", "test") if f"\n{s}:" in "\n" + data_path.read_text(encoding="utf-8")}
     rows = []
     for split in ("val", "test"):
         if split not in wanted:
             continue
-        m = yolo.val(data=str(data), split=split, imgsz=imgsz, device=device, plots=False, verbose=False)
+        m = yolo.val(data=str(data_path), split=split, imgsz=imgsz, device=device, plots=False, verbose=False)
         found = found_rates(
-            yolo, Path(data), split, imgsz, device
+            yolo, data_path, split, imgsz, device
         )  # "did it find the field?" (mAP also punishes missing labels)
         rates = [v["found_rate"] for v in found.values() if v.get("found_rate") is not None]
         rows.append(
@@ -279,9 +281,10 @@ def run_cli(pf: Profile) -> None:
     ap.add_argument("--target", type=float, default=TARGET, help="score to reach on val AND test (default 0.90)")
     ap.add_argument("--metric", default="mAP50", choices=METRICS, help="which score the target is checked on")
     a = ap.parse_args()
+    data_path = safe_path(a.data)
     if not a.eval_only:
         w = train(
-            Path(a.data),
+            data_path,
             a.model,
             a.epochs,
             a.imgsz,
@@ -296,7 +299,7 @@ def run_cli(pf: Profile) -> None:
             profile=pf,
         )
         print(f"\nBest weights saved: {w}")
-    rows = evaluate(pf.model_out, Path(a.data), a.imgsz, a.device, profile=pf)
+    rows = evaluate(pf.model_out, data_path, a.imgsz, a.device, profile=pf)
     print_rows(rows)
     for metric in dict.fromkeys([a.metric, "found_rate"]):  # the strict score and the one closer to what the user sees
         print(f"\n--- target check on {metric}")

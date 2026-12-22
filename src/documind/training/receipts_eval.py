@@ -16,6 +16,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from ..path_safety import safe_path, validate_split
+
 SINGLE = (
     "store",
     "store_name",
@@ -124,12 +126,13 @@ def summarize(per_image: list[dict[str, dict]]) -> dict[str, dict]:
 
 def split_dir(data_yaml: Path, split: str) -> Path | None:
     """folder of the pictures of a split, read from data.yaml (a simple 'key: value' file written by prepare_receipts)."""
-    yaml_path = Path(data_yaml)
+    safe_split = validate_split(split)
+    yaml_path = safe_path(data_yaml)
     root, rel = None, None
     for line in yaml_path.read_text(encoding="utf-8").splitlines():
         if line.startswith("path:"):
             root = line.split(":", 1)[1].strip()
-        elif line.startswith(f"{split}:"):
+        elif line.startswith(f"{safe_split}:"):
             rel = line.split(":", 1)[1].strip()
     if not rel:
         return None

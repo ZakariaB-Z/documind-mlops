@@ -30,6 +30,7 @@ from PIL import Image, ImageFilter
 from ..config import MODELS_DIR, REPORTS_DIR
 from ..data.prepare_ocr import DEFAULT_OUT
 from ..ocr.metrics import summarize
+from ..path_safety import safe_child_path, safe_path, validate_split
 
 MODEL_OUT = MODELS_DIR / "ocr_trocr"
 LOG_PATH = REPORTS_DIR / "ocr_train_log.json"
@@ -62,14 +63,21 @@ class CropDataset:
 
 def read_labels(root: Path, split: str, sources: list[str] | None = None) -> list[dict]:
     """labels.tsv of a split -> [{"path", "text", "source", "kind"}] (only the wanted sources)."""
-    f = Path(root) / split / "labels.tsv"
+    safe_split = validate_split(split)
+    root_dir = safe_path(root)
+    f = safe_child_path(root_dir, safe_split, "labels.tsv")
     rows = []
     if f.is_file():
         for line in f.read_text(encoding="utf-8").splitlines():
             parts = line.split("\t")
             if len(parts) >= 4 and (not sources or parts[2] in sources):
                 rows.append(
-                    {"path": Path(root) / split / parts[0], "text": parts[1], "source": parts[2], "kind": parts[3]}
+                    {
+                        "path": safe_child_path(root_dir, safe_split, parts[0]),
+                        "text": parts[1],
+                        "source": parts[2],
+                        "kind": parts[3],
+                    }
                 )
     return rows
 
@@ -157,6 +165,9 @@ def train(
 ) -> dict:
     import torch
 
+    root = safe_path(root)
+    out = safe_path(out)
+    log_path = safe_path(log_path)
     random.seed(seed)
     torch.manual_seed(seed)
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
@@ -276,8 +287,8 @@ def main() -> None:
     ap.add_argument("--smoke", action="store_true", help="tiny run (64 crops, 1 epoch) to check that everything works")
     a = ap.parse_args()
     train(
-        Path(a.data),
-        Path(a.out),
+        safe_path(a.data),
+        safe_path(a.out),
         a.base,
         [s for s in a.sources.split(",") if s] or None,
         a.epochs,

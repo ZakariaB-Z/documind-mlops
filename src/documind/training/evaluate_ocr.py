@@ -26,6 +26,7 @@ from PIL import Image
 from ..config import REPORTS_DIR
 from ..data.prepare_ocr import DEFAULT_OUT
 from ..ocr.metrics import cer, summarize
+from ..path_safety import safe_path, validate_split
 from .train_ocr import read_labels
 
 REPORT = REPORTS_DIR / "ocr_report.json"
@@ -94,8 +95,8 @@ def main() -> None:
     a = ap.parse_args()
     from ..ocr.trocr import MODEL_DIR
 
-    model_dir = Path(a.model) if a.model else MODEL_DIR
-    rows = sample_rows(Path(a.data), a.split, a.n)
+    model_dir = safe_path(a.model) if a.model else MODEL_DIR
+    rows = sample_rows(safe_path(a.data), validate_split(a.split), a.n)
     if not rows:
         raise SystemExit(f"No {a.split} crops in {a.data}. Run first: python -m documind.data.prepare_ocr")
     engines = [e for e in a.engines.split(",") if e]

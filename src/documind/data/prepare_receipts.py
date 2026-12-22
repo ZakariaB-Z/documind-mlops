@@ -33,6 +33,8 @@ import random
 import re
 import time
 from collections import Counter, defaultdict
+
+from ..path_safety import safe_child_path, safe_path
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -93,9 +95,10 @@ DEFAULT_DST = PROCESSED_DIR / "receipts_yolo"
 # ------------------------------------------------------------------------------------------------ layout and names
 def read_names_from_yaml(path: Path) -> list[str] | None:
     """Class names of a YOLO data.yaml ('names: [a, b]' or the block form '  0: a'), without PyYAML. None when not found."""
-    if not Path(path).is_file():
+    yaml_path = safe_path(path)
+    if not yaml_path.is_file():
         return None
-    text = Path(path).read_text(encoding="utf-8", errors="replace")
+    text = yaml_path.read_text(encoding="utf-8", errors="replace")
     m = re.search(r"^names\s*:\s*(\[.*\])\s*$", text, re.M)
     if m:
         try:
@@ -215,9 +218,12 @@ def draw_preview(img_path: Path, lbl_path: Path, names: dict[int, str], out_path
 
 def write_data_yaml(path: Path, dst: Path, names: dict[int, str], splits: list[str]) -> None:
     """data.yaml written by hand (no PyYAML needed); YOLO needs the class ids 0..max without gaps."""
-    lines = [f"path: {dst.resolve().as_posix()}"] + [f"{s}: {s}/images" for s in splits] + ["names:"]
+    dst_dir = safe_path(dst)
+    raw_yaml = Path(path)
+    out_yaml = safe_child_path(dst_dir, raw_yaml.name) if raw_yaml.resolve().parent == dst_dir else safe_path(raw_yaml)
+    lines = [f"path: {dst_dir.as_posix()}"] + [f"{s}: {s}/images" for s in splits] + ["names:"]
     lines += [f"  {i}: {json.dumps(n, ensure_ascii=False)}" for i, n in sorted(names.items())]
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    out_yaml.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 # ------------------------------------------------------------------------------------------------ main
@@ -450,8 +456,8 @@ def main(
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
     run(
-        Path(a.data),
-        Path(a.out),
+        safe_path(a.data),
+        safe_path(a.out),
         a.names.split(",") if a.names else None,
         a.max_side,
         a.quality,

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import os
 
 import cv2
@@ -72,7 +73,11 @@ class FieldExtractor:
         def make(k: float, sharp: bool):
             def read():
                 if (k, sharp) not in memo:
-                    im = img if k == 1.0 else cv2.resize(img, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
+                    im = (
+                        img
+                        if math.isclose(k, 1.0)
+                        else cv2.resize(img, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
+                    )
                     if sharp:
                         im = cv2.addWeighted(im, 1.5, cv2.GaussianBlur(im, (0, 0), 1.0), -0.5, 0)
                     memo[(k, sharp)] = rapid.run_rapid(im, scale=k)

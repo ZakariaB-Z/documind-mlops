@@ -26,6 +26,7 @@ from pathlib import Path
 import numpy as np
 
 from ..config import MODELS_DIR
+from ..path_safety import safe_path
 from ._yolo_utils import load_yolo_weights, union_bbox
 from ..ocr.lines import reading_order, skew_angle
 from .cheques import parse_amount, words_to_number
@@ -628,7 +629,10 @@ def main() -> None:
     ap.add_argument("--lang", default=None, help="Tesseract language(s), e.g. fra+eng")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
-    res = extract_contract_bytes(Path(a.picture).read_bytes(), Path(a.picture).name, a.conf, a.lang)
+    pic = safe_path(a.picture)
+    if not pic.is_file():
+        raise SystemExit(f"File not found: {a.picture}")
+    res = extract_contract_bytes(pic.read_bytes(), pic.name, a.conf, a.lang)
     if a.json:
         print(json.dumps(res, indent=2, ensure_ascii=False))
         return

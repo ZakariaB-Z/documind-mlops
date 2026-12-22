@@ -27,6 +27,7 @@ from pathlib import Path
 from PIL import Image
 
 from ..config import MODELS_DIR
+from ..path_safety import safe_path
 from ._yolo_utils import load_yolo_weights
 from .contract_text import english_words_to_number
 from .receipts import DATE_RE, _open_receipt_image, ocr_box
@@ -689,12 +690,13 @@ def main() -> None:
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--debug", action="store_true", help="show what each engine read in the date box")
     a = ap.parse_args()
-    if not Path(a.picture).is_file():
+    pic = safe_path(a.picture)
+    if not pic.is_file():
         raise SystemExit(
             f'File not found: {a.picture}\nGive the path of YOUR cheque picture, e.g.  python -m documind.inference.cheques "path\\to\\cheque1.jpg" --debug'
         )
-    data = Path(a.picture).read_bytes()
-    res = extract_cheque_bytes(data, Path(a.picture).name, a.conf, a.lang)
+    data = pic.read_bytes()
+    res = extract_cheque_bytes(data, pic.name, a.conf, a.lang)
     if a.json:
         print(json.dumps(res, indent=2, ensure_ascii=False))
         return

@@ -30,8 +30,8 @@ _HDR = {
     "desc": re.compile(
         r"^(descriptions?|items?|details?|products?|particulars?|services?|d[eé]signation|libell[eé]|article|produits?|prestations?)$"
     ),
-    "qty": re.compile(r"^(qty|quantity|qte|qt[eé]|quantit[eé]|nb|hrs|hours|units|pcs)$"),
-    "price": re.compile(r"^(price|rate|unit|cost|prix|pu|p\.?u\.?|tarif)$"),
+    "qty": re.compile(r"^(qty|quantity|qt[eé]|quantit[eé]|nb|hrs|hours|units|pcs)$"),
+    "price": re.compile(r"^(price|rate|unit|cost|prix|p\.?u\.?|tarif)$"),
     "amount": re.compile(r"^(amount|total|montant|ext|ht|ttc)$"),
     "tax": re.compile(r"^(tax|vat|gst|tva|taxe)$"),
     "id": re.compile(r"^(id|#|no|n°|nº|ref|sku|code|pos|nr)$"),
@@ -1146,7 +1146,7 @@ def _junk(t: str) -> bool:
     return len(t) <= 3 and not _ISNUM(t)
 
 
-_STRAY = re.compile(r"^(?:[\u2014\u2013~_|'\"`]+-?|--+)(?=[$€£¥₹(]?\d)|(?<=\d)[\u2014\u2013~_|'\"`]+$")
+_STRAY = re.compile(r"(?:^(?:[\u2014\u2013~_|'\"`]+-?|--+)(?=[$€£¥₹(]?\d))|(?:(?<=\d)[\u2014\u2013~_|'\"`]+$)")
 
 
 def _unpunct(w: dict) -> dict:
@@ -1524,7 +1524,7 @@ def _key_of(text: str) -> str | None:
 
 
 _TRIGGER = re.compile(
-    r"^(sub[_-]?total|subtotal|sous[_-]?total|total|tax|taxe|tax:vat|vat|gst|tva|igst|cgst|sgst|discount|remise|rabais|balance|solde|reste|amount|montant|grand|net|shipping)\b",
+    r"^(sub[_-]?total|sous[_-]?total|total|tax|taxe|tax:vat|vat|gst|tva|igst|cgst|sgst|discount|remise|rabais|balance|solde|reste|amount|montant|grand|net|shipping)\b",
     re.I,
 )
 _GLUE = {"grand", "sub", "sous", "balance", "amount", "montant", "net", "reste", "total"}

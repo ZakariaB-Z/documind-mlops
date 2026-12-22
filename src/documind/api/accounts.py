@@ -1,7 +1,7 @@
 """Accounts, sessions, extraction history, review queue and dataset report (PostgreSQL).
 
 The connection comes from DATABASE_URL (see `documind/config.py` and `.env.example`):
-    postgresql://documind:documind@localhost:5432/documind
+    postgresql://<user>:<password>@<host>:5432/<database>
 The tables are created on the first call (`init_db()`), so an empty database is enough. To bring the accounts and the history of an older
 SQLite installation (data/documind.db) over, run:  python -m scripts.migrate_sqlite_to_postgres
 """

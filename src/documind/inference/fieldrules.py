@@ -345,7 +345,7 @@ def fill_missing(
     if want("SELLER_NAME") or want("SELLER_ADDRESS"):
         r = _find_labelled(lines, "SELLER_NAME", None, W)
         if r:
-            seller_idx = r[2] if want("SELLER_NAME") else r[2]
+            seller_idx = r[2]
             if want("SELLER_NAME"):
                 out.append(_hit("SELLER_NAME", r[0], r[1], page))
         elif want("SELLER_NAME"):

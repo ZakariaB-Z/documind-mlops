@@ -28,6 +28,8 @@ import cv2
 import numpy as np
 from PIL import Image
 
+from ..path_safety import safe_child_path, safe_path
+
 from ..config import INTERIM_DIR, PROCESSED_DIR, RAW_DIR
 from ..preprocessing.augment import augment_photo_like
 from .labels import merge_label
@@ -77,6 +79,8 @@ def convert(
     """FATURA folder -> YOLO folder (images/<split>, labels/<split>, data.yaml). Returns the class names in id order."""
     from ..training.splits import split_docs
 
+    src = safe_path(src)
+    dst = safe_path(dst)
     samples = [s for s in find_samples(src, include_colored=include_colored) if s["annotations"]]
     if not samples:
         raise SystemExit(
@@ -114,18 +118,20 @@ def convert(
     if dst.exists():
         shutil.rmtree(dst)
     for part, docs in (("train", train), ("val", val), ("test", test)):
-        (dst / "images" / part).mkdir(parents=True, exist_ok=True)
-        (dst / "labels" / part).mkdir(parents=True, exist_ok=True)
+        img_dir = safe_child_path(dst, "images", part)
+        lbl_dir = safe_child_path(dst, "labels", part)
+        img_dir.mkdir(parents=True, exist_ok=True)
+        lbl_dir.mkdir(parents=True, exist_ok=True)
         for d in docs:
             s = samples[d["i"]]
             size, boxes = boxes_of[d["i"]]
             stem = Path(s["image"]).stem
-            shutil.copy2(s["image"], dst / "images" / part / (stem + Path(s["image"]).suffix.lower()))
+            shutil.copy2(s["image"], safe_child_path(img_dir, stem + Path(s["image"]).suffix.lower()))
             lines = [
                 f"{names.index(n)} {(x0 + x1) / 2 / size[0]:.6f} {(y0 + y1) / 2 / size[1]:.6f} {(x1 - x0) / size[0]:.6f} {(y1 - y0) / size[1]:.6f}"
                 for n, x0, y0, x1, y1 in boxes
             ]
-            (dst / "labels" / part / (stem + ".txt")).write_text("\n".join(lines), encoding="utf-8")
+            safe_child_path(lbl_dir, stem + ".txt").write_text("\n".join(lines), encoding="utf-8")
             if (
                 part == "train" and photo_copies > 0
             ):  # phone-photo-like copies of the TRAINING pages only (same boxes: only the look changes)
@@ -133,10 +139,10 @@ def convert(
                 for k in range(photo_copies):
                     ph = augment_photo_like(img, rng_aug, lowres=True)
                     cv2.imencode(".jpg", ph, [cv2.IMWRITE_JPEG_QUALITY, 92])[1].tofile(
-                        str(dst / "images" / part / f"{stem}_photo{k}.jpg")
+                        str(safe_child_path(img_dir, f"{stem}_photo{k}.jpg"))
                     )
-                    (dst / "labels" / part / f"{stem}_photo{k}.txt").write_text("\n".join(lines), encoding="utf-8")
-    (dst / "data.yaml").write_text(
+                    safe_child_path(lbl_dir, f"{stem}_photo{k}.txt").write_text("\n".join(lines), encoding="utf-8")
+    safe_child_path(dst, "data.yaml").write_text(
         "path: .\ntrain: images/train\nval: images/val\ntest: images/test\nnames:\n"
         + "".join(f"  {i}: {n}\n" for i, n in enumerate(names)),
         encoding="utf-8",
@@ -176,10 +182,9 @@ def main() -> None:
         )
         return
     drop = () if own.keep_table else tuple(x.strip().upper() for x in own.drop_labels.split(",") if x.strip())
-    raw = Path(own.raw_out)
-    names = convert(
-        Path(own.fatura), raw, drop, own.split, own.seed, own.include_colored, own.max_images, own.photo_copies
-    )
+    raw = safe_path(own.raw_out)
+    fatura_dir = safe_path(own.fatura)
+    names = convert(fatura_dir, raw, drop, own.split, own.seed, own.include_colored, own.max_images, own.photo_copies)
     sys.argv = [sys.argv[0], "--data", str(raw)] + rest
     # an invoice is a full A4 page (about 1650 x 2340) with 10-14 px text: nothing is shrunk before training
     _main(

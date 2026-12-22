@@ -73,10 +73,10 @@ def _grid_global(g, hm, vm):
 
     def pos(m, axis, minlen):
         prof = m.sum(axis=axis) / 255.0
-        idx = np.where(prof >= max(minlen, 0.5 * prof.max()))[0]
+        idx = np.nonzero(prof >= max(minlen, 0.5 * prof.max()))[0]
         if not len(idx):
             return [], []
-        groups = np.split(idx, np.where(np.diff(idx) > 3)[0] + 1)
+        groups = np.split(idx, np.nonzero(np.diff(idx) > 3)[0] + 1)
         return [int(gp.mean()) for gp in groups], [len(gp) for gp in groups]
 
     ys, yt = pos(hm, 1, 0.15 * W)
@@ -117,10 +117,10 @@ def _grid_local(g, hm, vm):
     y0, y1 = ys[0], ys[-1]
     sub = vm[max(0, y0 - 2) : y1 + 3, max(0, x0 - 4) : x1 + 5]
     prof = sub.sum(axis=0) / 255.0
-    idx = np.where(prof >= 0.5 * (y1 - y0))[0]
+    idx = np.nonzero(prof >= 0.5 * (y1 - y0))[0]
     xs = []
     if len(idx):
-        groups = np.split(idx, np.where(np.diff(idx) > 3)[0] + 1)
+        groups = np.split(idx, np.nonzero(np.diff(idx) > 3)[0] + 1)
         xs = [int(gp.mean()) + max(0, x0 - 4) for gp in groups]
     for edge in (x0, x1):  # an open table (no outer vertical rule): its width gives the edge
         if not any(abs(edge - x) <= 8 for x in xs):

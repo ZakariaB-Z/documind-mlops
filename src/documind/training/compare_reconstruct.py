@@ -23,6 +23,7 @@ import argparse
 import csv
 import difflib
 import json
+import math
 import os
 import re
 import unicodedata
@@ -105,7 +106,7 @@ def score(pred_fields: list[dict], true: dict[str, list[str]]) -> dict[str, tupl
         truth_text = " ".join(texts)
         cands = got.get(lab, []) + ([" ".join(got[lab])] if len(got.get(lab, [])) > 1 else [])
         best = max((similarity(c, truth_text) for c in cands), default=0.0)
-        res[lab] = (int(best == 1.0), best)
+        res[lab] = (int(math.isclose(best, 1.0)), best)
     return res
 
 
@@ -158,7 +159,7 @@ def score_contract(row: dict, gt: dict) -> dict[str, tuple[int, float]]:
     for k, col in CONTRACT_TEXT.items():
         if gt.get(k):
             sim = similarity(str(row.get(col, "")), gt[k])
-            res[col] = (int(sim == 1.0), sim)
+            res[col] = (int(math.isclose(sim, 1.0)), sim)
     for k, col in CONTRACT_DATES.items():
         if gt.get(k):
             ok = _digits(str(row.get(col, ""))) == _digits(gt[k])

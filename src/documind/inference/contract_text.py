@@ -213,7 +213,7 @@ def parse_terms(words: list[dict], width: float, height: float) -> tuple[dict, s
         put("title", m, 0)
         put("title", m, 0)
     if m := re.search(
-        r"\b(?:contract|contrat|agreement)\s*(?:n[°ºo]\.?|no\.?|number|num[ée]ro|#)\s*:?\s*([A-Z0-9][A-Z0-9\-/_.]{3,})",
+        r"\b(?:contract|contrat|agreement)\s*(?:n[°ºo]\.?|number|num[ée]ro|#)\s*:?\s*([A-Z0-9][A-Z0-9\-/_.]{3,})",
         T,
         I,
     ):
@@ -259,7 +259,7 @@ def parse_terms(words: list[dict], width: float, height: float) -> tuple[dict, s
         seg_start = borrower.start()
         seg = T[seg_start : seg_start + 400]
         if m := re.search(
-            r"(?:id\s*card|cin|c\.i\.n\.?|carte\s+nationale(?:\s+d.identit[ée])?|passport|passeport)\s*(?:n[°ºo]\.?|no\.?|number|:)?\s*([A-Z]{1,2}\s?\d{4,8}|\d{5,})",
+            r"(?:id\s*card|cin|c\.i\.n\.?|carte\s+nationale(?:\s+d.identit[ée])?|passport|passeport)\s*(?:n[°ºo]\.?|number|:)?\s*([A-Z]{1,2}\s?\d{4,8}|\d{5,})",
             seg,
             I,
         ):

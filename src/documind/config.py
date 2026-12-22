@@ -105,10 +105,31 @@ _upscale_default = "on" if bool(_OCR.get("upscale", True)) else "off"
 OCR_UPSCALE = os.getenv("OCR_UPSCALE", _upscale_default).lower() not in ("off", "0", "false", "no")
 OCR_TEXT_PX = int(os.getenv("OCR_TEXT_PX", str(_OCR.get("text_px", 24))))  # the letter height the enlargement aims at
 
+
 # ------------------------------------------------------------------ database
 # PostgreSQL holds the accounts, the sessions and the history of every reading (the scanned files stay in data/scans/).
 # Format: postgresql://USER:PASSWORD@HOST:PORT/DATABASE   (the docker-compose.yml of the project starts a matching server)
-DATABASE_URL = os.getenv("DATABASE_URL", str(_DB.get("url", "postgresql://documind:documind@localhost:5432/documind")))
+def _resolve_database_url() -> str:
+    """Resolve PostgreSQL connection URI from env or config without hardcoded credentials."""
+    explicit = os.getenv("DATABASE_URL") or os.getenv("DOCUMIND_DATABASE_URL")
+    if explicit:
+        return explicit
+    yaml_url = _DB.get("url")
+    if isinstance(yaml_url, str) and yaml_url.strip():
+        return yaml_url.strip()
+    host = os.getenv("POSTGRES_HOST", str(_DB.get("host", "localhost")))
+    port = os.getenv("POSTGRES_PORT", str(_DB.get("port", 5432)))
+    db = os.getenv("POSTGRES_DB", str(_DB.get("name", "documind")))
+    user = os.getenv("POSTGRES_USER")
+    password = os.getenv("POSTGRES_PASSWORD")
+    if user and password:
+        return f"postgresql://{user}:{password}@{host}:{port}/{db}"
+    if user:
+        return f"postgresql://{user}@{host}:{port}/{db}"
+    return f"postgresql://{host}:{port}/{db}"
+
+
+DATABASE_URL = _resolve_database_url()
 
 # ---------------------------------------------------------------- model / API
 BACKGROUND_LABEL = "O"  # words that belong to no annotated field
