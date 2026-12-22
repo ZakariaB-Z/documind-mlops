@@ -187,3 +187,73 @@ def test_drift_report_detects_distribution_shift_and_exports_html_report(tmp_pat
     assert summary["features"]["mean_confidence"]["drift_detected"] is True
     assert summary["features"]["doc_type"]["drift_detected"] is True
     assert "DocuMind Input &amp; Confidence Drift Report" in html_file.read_text(encoding="utf-8")
+
+
+def test_prometheus_alert_rules_reference_exported_metrics() -> None:
+    # Arrange
+    import yaml
+
+    from documind import monitoring
+    from documind.config import BASE_DIR
+
+    rules_path = BASE_DIR / "config" / "prometheus_alert_rules.yml"
+    expected_alerts = {
+        "DocuMindAPIDown",
+        "DocuMindHighErrorRate",
+        "DocuMindClientErrorSpike",
+        "DocuMindHighExtractionLatency",
+        "DocuMindLowOCRConfidence",
+    }
+
+    # Act
+    payload = yaml.safe_load(rules_path.read_text(encoding="utf-8"))
+    rules = [rule for group in payload["groups"] for rule in group["rules"]]
+    alert_names = {rule["alert"] for rule in rules}
+    metrics_text = monitoring.render_prometheus_metrics()[0].decode("utf-8")
+
+    # Assert
+    assert expected_alerts == alert_names
+    for metric in (
+        "documind_extraction_errors_total",
+        "documind_extraction_requests_total",
+        "documind_extraction_latency_seconds",
+        "documind_ocr_confidence",
+    ):
+        assert metric in metrics_text
+        assert any(metric in rule["expr"] for rule in rules)
+
+
+def test_grafana_dashboard_json_uses_provisioned_datasource_and_real_metrics() -> None:
+    # Arrange
+    from documind import monitoring
+    from documind.config import BASE_DIR
+
+    dashboard_path = BASE_DIR / "config" / "grafana" / "dashboards" / "documind_observability.json"
+    metrics_text = monitoring.render_prometheus_metrics()[0].decode("utf-8")
+
+    # Act
+    dashboard = json.loads(dashboard_path.read_text(encoding="utf-8"))
+    panels = dashboard["panels"]
+
+    # Assert
+    assert dashboard["uid"] == "documind-mlops-observability"
+    assert len(panels) == 10
+    for panel in panels:
+        assert panel["datasource"]["uid"] == "documind-prometheus"
+        assert panel["targets"]
+        for target in panel["targets"]:
+            assert target["datasource"]["uid"] == "documind-prometheus"
+            assert target["expr"].strip()
+    all_exprs = "\n".join(t["expr"] for p in panels for t in p["targets"])
+    for metric in (
+        "up{job=",
+        "documind_extraction_requests_total",
+        "documind_extraction_errors_total",
+        "documind_extraction_latency_seconds_bucket",
+        "documind_routed_documents_total",
+        "documind_ocr_confidence_sum",
+    ):
+        assert metric in all_exprs
+        base = metric.split("{", 1)[0].removesuffix("_bucket").removesuffix("_sum")
+        if base != "up":
+            assert base in metrics_text

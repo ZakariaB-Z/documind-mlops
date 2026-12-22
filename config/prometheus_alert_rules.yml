@@ -1,0 +1,52 @@
+groups:
+  - name: documind_mlops_alerts
+    rules:
+      - alert: DocuMindAPIDown
+        expr: up{job="documind-api"} == 0
+        for: 30s
+        labels:
+          severity: critical
+          service: documind-api
+        annotations:
+          summary: "DocuMind API is down"
+          description: "Prometheus has been unable to scrape documind-api (/metrics) for more than 30 seconds."
+
+      - alert: DocuMindHighErrorRate
+        expr: (sum(rate(documind_extraction_errors_total{http_status=~"5.."}[5m])) / clamp_min(sum(rate(documind_extraction_requests_total[5m])), 1e-9)) > 0.05
+        for: 1m
+        labels:
+          severity: critical
+          service: documind-api
+        annotations:
+          summary: "DocuMind HTTP 5xx error rate exceeds 5%"
+          description: "Server-side extraction error rate over the last 5 minutes is above 5%."
+
+      - alert: DocuMindClientErrorSpike
+        expr: sum(increase(documind_extraction_errors_total[5m])) >= 5
+        for: 15s
+        labels:
+          severity: warning
+          service: documind-api
+        annotations:
+          summary: "Spike in DocuMind extraction errors"
+          description: "At least 5 failed extraction requests (HTTP 4xx/5xx) occurred in the last 5 minutes."
+
+      - alert: DocuMindHighExtractionLatency
+        expr: histogram_quantile(0.95, sum(rate(documind_extraction_latency_seconds_bucket[5m])) by (le)) > 5
+        for: 2m
+        labels:
+          severity: warning
+          service: documind-api
+        annotations:
+          summary: "DocuMind p95 extraction latency exceeds 5s"
+          description: "The 95th-percentile /extract latency over the last 5 minutes is above 5 seconds."
+
+      - alert: DocuMindLowOCRConfidence
+        expr: (sum(increase(documind_ocr_confidence_sum[15m])) by (doc_type) / clamp_min(sum(increase(documind_ocr_confidence_count[15m])) by (doc_type), 1e-9)) < 0.75 and sum(increase(documind_ocr_confidence_count[15m])) by (doc_type) > 0
+        for: 2m
+        labels:
+          severity: warning
+          service: documind-api
+        annotations:
+          summary: "Low OCR confidence detected for {{ $labels.doc_type }}"
+          description: "Mean OCR field confidence over the last 15 minutes dropped below 0.75 for document type {{ $labels.doc_type }}."
