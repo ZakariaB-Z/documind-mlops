@@ -107,4 +107,4 @@ Include slow live-GPU model quality gates and metamorphic robustness tests plus 
 .\scripts\run_checks.ps1 -Full
 ```
 
-See [docs/architecture.md](docs/architecture.md), [docs/training.md](docs/training.md), and [tests/README.md](tests/README.md) for details.
+See [docs/architecture.md](docs/architecture.md), [docs/training.md](docs/training.md), [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md), and [tests/README.md](tests/README.md) for details.

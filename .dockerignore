@@ -33,3 +33,11 @@ reports/figures/
 reports/drift/
 runs/
 sonar-project.properties
+*.jtl
+eval_artifacts/
+load_tests/
+reports/latex/
+tests/
+docs/
+scripts/
+.github/

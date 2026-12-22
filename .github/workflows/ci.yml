@@ -171,3 +171,105 @@ jobs:
 
       - name: Build lightweight Streamlit UI image
         run: docker build -f Dockerfile.ui -t documind-ui:ci .
+
+  publish-images:
+    name: Build & Push Docker Images (GHCR)
+    needs: [lint-and-test, sonarqube, evaluation, docker-validate]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Free runner disk space for OCR image build
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h /
+
+      - name: Compute lowercase GHCR image tags
+        id: meta
+        run: |
+          OWNER="$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')"
+          SHORT_SHA="$(echo "${{ github.sha }}" | cut -c1-7)"
+          echo "owner=${OWNER}" >> "$GITHUB_OUTPUT"
+          echo "short_sha=${SHORT_SHA}" >> "$GITHUB_OUTPUT"
+          echo "api_image=ghcr.io/${OWNER}/documind-api" >> "$GITHUB_OUTPUT"
+          echo "ui_image=ghcr.io/${OWNER}/documind-ui" >> "$GITHUB_OUTPUT"
+
+      - name: Build API and UI Docker images
+        run: |
+          REPO_URL="https://github.com/${{ github.repository }}"
+          SHORT_SHA="${{ steps.meta.outputs.short_sha }}"
+          API_IMG="${{ steps.meta.outputs.api_image }}"
+          UI_IMG="${{ steps.meta.outputs.ui_image }}"
+
+          docker build -f Dockerfile.api \
+            --label "org.opencontainers.image.source=${REPO_URL}" \
+            --label "org.opencontainers.image.revision=${{ github.sha }}" \
+            --label "org.opencontainers.image.title=documind-api" \
+            --label "org.opencontainers.image.description=DocuMind FastAPI OCR backend (YOLO11s + TrOCR + Tesseract + Poppler)" \
+            -t "${API_IMG}:sha-${SHORT_SHA}" \
+            -t "${API_IMG}:latest" \
+            .
+
+          docker build -f Dockerfile.ui \
+            --label "org.opencontainers.image.source=${REPO_URL}" \
+            --label "org.opencontainers.image.revision=${{ github.sha }}" \
+            --label "org.opencontainers.image.title=documind-ui" \
+            --label "org.opencontainers.image.description=DocuMind lightweight Streamlit frontend" \
+            -t "${UI_IMG}:sha-${SHORT_SHA}" \
+            -t "${UI_IMG}:latest" \
+            .
+
+          docker images "${API_IMG}" "${UI_IMG}"
+
+      - name: Smoke test built API and UI images
+        run: |
+          SHORT_SHA="${{ steps.meta.outputs.short_sha }}"
+          API_TAG="${{ steps.meta.outputs.api_image }}:sha-${SHORT_SHA}"
+          UI_TAG="${{ steps.meta.outputs.ui_image }}:sha-${SHORT_SHA}"
+
+          docker run --rm --entrypoint "" "${API_TAG}" sh -c \
+            "tesseract --version | head -n 1 && pdftoppm -v 2>&1 | head -n 1 && python -c 'import documind; print(documind.__file__)'"
+
+          docker run -d --name documind-api-smoke -p 18000:8000 \
+            -e DOCUMIND_PRETRAINED_OCR=off \
+            -e DOCUMIND_HANDWRITING=off \
+            -e DATABASE_URL=postgresql://127.0.0.1:5432/documind \
+            "${API_TAG}"
+          trap 'docker rm -f documind-api-smoke >/dev/null 2>&1 || true' EXIT
+
+          for i in $(seq 1 10); do
+            if BODY="$(curl -fsS --max-time 20 http://127.0.0.1:18000/health 2>/dev/null)"; then
+              echo "HEALTH: ${BODY}"
+              echo "${BODY}" | grep -q '"status":"ok"'
+              break
+            fi
+            if [ "$i" -eq 10 ]; then
+              docker logs documind-api-smoke || true
+              echo "API health check failed"
+              exit 1
+            fi
+            sleep 2
+          done
+
+          docker run --rm --entrypoint "" "${UI_TAG}" \
+            python -c "import streamlit, documind.config; print('UI OK')"
+
+      - name: Login and push images to GHCR (main branch only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          SHORT_SHA="${{ steps.meta.outputs.short_sha }}"
+          API_IMG="${{ steps.meta.outputs.api_image }}"
+          UI_IMG="${{ steps.meta.outputs.ui_image }}"
+
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker push "${API_IMG}:sha-${SHORT_SHA}"
+          docker push "${API_IMG}:latest"
+          docker push "${UI_IMG}:sha-${SHORT_SHA}"
+          docker push "${UI_IMG}:latest"
+          docker logout ghcr.io
