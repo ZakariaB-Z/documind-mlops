@@ -110,7 +110,7 @@ OCR_TEXT_PX = int(os.getenv("OCR_TEXT_PX", str(_OCR.get("text_px", 24))))  # the
 # PostgreSQL holds the accounts, the sessions and the history of every reading (the scanned files stay in data/scans/).
 # Format: postgresql://USER:PASSWORD@HOST:PORT/DATABASE   (the docker-compose.yml of the project starts a matching server)
 def _resolve_database_url() -> str:
-    """Resolve PostgreSQL connection URI from env or config without hardcoded credentials."""
+    """Resolve PostgreSQL connection URI from env or config without hardcoded or passwordless credentials."""
     explicit = os.getenv("DATABASE_URL") or os.getenv("DOCUMIND_DATABASE_URL")
     if explicit:
         return explicit
@@ -124,9 +124,7 @@ def _resolve_database_url() -> str:
     password = os.getenv("POSTGRES_PASSWORD")
     if user and password:
         return f"postgresql://{user}:{password}@{host}:{port}/{db}"
-    if user:
-        return f"postgresql://{user}@{host}:{port}/{db}"
-    return f"postgresql://{host}:{port}/{db}"
+    return ""
 
 
 DATABASE_URL = _resolve_database_url()
