@@ -208,6 +208,8 @@ jobs:
           UI_IMG="${{ steps.meta.outputs.ui_image }}"
 
           docker build -f Dockerfile.api \
+            --provenance=false \
+            --sbom=false \
             --label "org.opencontainers.image.source=${REPO_URL}" \
             --label "org.opencontainers.image.revision=${{ github.sha }}" \
             --label "org.opencontainers.image.title=documind-api" \
@@ -217,6 +219,8 @@ jobs:
             .
 
           docker build -f Dockerfile.ui \
+            --provenance=false \
+            --sbom=false \
             --label "org.opencontainers.image.source=${REPO_URL}" \
             --label "org.opencontainers.image.revision=${{ github.sha }}" \
             --label "org.opencontainers.image.title=documind-ui" \
@@ -268,9 +272,25 @@ jobs:
           API_IMG="${{ steps.meta.outputs.api_image }}"
           UI_IMG="${{ steps.meta.outputs.ui_image }}"
 
+          push_with_retry() {
+            local image="$1"
+            for attempt in 1 2 3; do
+              echo "Pushing ${image} (attempt ${attempt}/3)..."
+              if docker push "${image}"; then
+                return 0
+              fi
+              if [ "${attempt}" -lt 3 ]; then
+                echo "Push failed for ${image}; retrying in 10s..."
+                sleep 10
+              fi
+            done
+            echo "ERROR: failed to push ${image} after 3 attempts"
+            return 1
+          }
+
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-          docker push "${API_IMG}:sha-${SHORT_SHA}"
-          docker push "${API_IMG}:latest"
-          docker push "${UI_IMG}:sha-${SHORT_SHA}"
-          docker push "${UI_IMG}:latest"
+          push_with_retry "${API_IMG}:sha-${SHORT_SHA}"
+          push_with_retry "${API_IMG}:latest"
+          push_with_retry "${UI_IMG}:sha-${SHORT_SHA}"
+          push_with_retry "${UI_IMG}:latest"
           docker logout ghcr.io
