@@ -225,7 +225,8 @@ jobs:
             -t "${UI_IMG}:latest" \
             .
 
-          docker images "${API_IMG}" "${UI_IMG}"
+          docker images "${API_IMG}"
+          docker images "${UI_IMG}"
 
       - name: Smoke test built API and UI images
         run: |
