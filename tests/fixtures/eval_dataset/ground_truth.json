@@ -1,0 +1,58 @@
+{
+  "name": "documind-ci-eval-v1",
+  "description": "Lightweight deterministic validation dataset for CPU CI OCR + rule-based NER evaluation (no trained weights required).",
+  "samples": [
+    {
+      "id": "receipt_atlas",
+      "image": "../sample_receipt.png",
+      "reference_text": "BAZAR ATLAS 12 Rue Mohammed V, Rabat Tel: 05 37 00 11 22 Ticket N° 416234 Date: 22.12.2026 14:30 QTE ARTICLE PRIX 2 Cafe Arabica 50,00 1 Pain Complet 10,00 SOUS-TOTAL 60,00 TVA 20% 12,00 TOTAL 72,00 MAD PAIEMENT: CARTE BANCAIRE Merci de votre visite !",
+      "entities": {
+        "document_type": "receipt",
+        "vendor": "BAZAR ATLAS",
+        "date": "22.12.2026",
+        "subtotal": "60.00",
+        "tax": "12.00",
+        "total": "72.00"
+      }
+    },
+    {
+      "id": "receipt_cafe",
+      "image": "receipt_cafe.png",
+      "reference_text": "CAFE MEDINA 8 Avenue Hassan II, Casablanca Tel: 05 22 10 20 30 Ticket N 88421 Date: 04.10.2026 09:15 QTE ARTICLE PRIX 2 Cafe Espresso 30,00 1 Croissant Beurre 15,00 SOUS-TOTAL 45,00 TVA 20% 9,00 TOTAL 54,00 MAD PAIEMENT: ESPECES",
+      "entities": {
+        "document_type": "receipt",
+        "vendor": "CAFE MEDINA",
+        "date": "04.10.2026",
+        "subtotal": "45.00",
+        "tax": "9.00",
+        "total": "54.00"
+      }
+    },
+    {
+      "id": "invoice_nord",
+      "image": "invoice_nord.png",
+      "reference_text": "ATLAS TECH SARL 24 Rue de la Liberte, Tanger Tel: 05 39 44 55 66 INVOICE NO: INV-2026-0142 Date: 15.11.2026 DESCRIPTION AMOUNT 1 Cloud Hosting Plan 600.00 1 Support Package 400.00 Subtotal 1000.00 Tax 20% 200.00 Total 1200.00 MAD Thank you for your business",
+      "entities": {
+        "document_type": "invoice",
+        "vendor": "ATLAS TECH SARL",
+        "date": "15.11.2026",
+        "subtotal": "1000.00",
+        "tax": "200.00",
+        "total": "1200.00"
+      }
+    },
+    {
+      "id": "invoice_maroc",
+      "image": "invoice_maroc.png",
+      "reference_text": "MAROC LOGISTIQUE SA Zone Industrielle, Kenitra Tel: 05 37 88 99 00 FACTURE N FAC-2026-089 Date: 02.12.2026 DESIGNATION MONTANT 2 Transport Express 1500,00 1 Stockage Mensuel 1000,00 SOUS-TOTAL 2500,00 TVA 20% 500,00 TOTAL 3000,00 MAD REGLEMENT: VIREMENT BANCAIRE",
+      "entities": {
+        "document_type": "invoice",
+        "vendor": "MAROC LOGISTIQUE SA",
+        "date": "02.12.2026",
+        "subtotal": "2500.00",
+        "tax": "500.00",
+        "total": "3000.00"
+      }
+    }
+  ]
+}

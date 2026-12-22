@@ -102,9 +102,62 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+  evaluation:
+    name: Model & OCR Evaluation Gate
+    needs: lint-and-test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: pyproject.toml
+
+      - name: Install system OCR and OpenCV libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            tesseract-ocr \
+            tesseract-ocr-eng \
+            tesseract-ocr-fra \
+            libgl1 \
+            libglib2.0-0
+
+      - name: Install CPU PyTorch and project dependencies
+        run: |
+          python -m pip install --upgrade pip setuptools wheel
+          pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
+          pip install -e ".[dev,mlops]"
+
+      - name: Run OCR & NLP evaluation gate with MLflow tracking
+        env:
+          DOCUMIND_PRETRAINED_OCR: "off"
+          DOCUMIND_HANDWRITING: "off"
+        run: |
+          python scripts/evaluate_pipeline.py \
+            --dataset tests/fixtures/eval_dataset/ground_truth.json \
+            --output-dir eval_artifacts \
+            --mlflow-uri sqlite:///eval_artifacts/mlflow_ci.db \
+            --artifact-dir eval_artifacts/mlruns
+
+      - name: Upload evaluation artifacts
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evaluation-report
+          path: |
+            eval_artifacts/eval_summary.json
+            eval_artifacts/errors_sample.json
+          if-no-files-found: warn
+
   docker-validate:
     name: Validate Docker Compose & UI Image
-    needs: lint-and-test
+    needs: [lint-and-test, evaluation]
     runs-on: ubuntu-latest
 
     steps:
