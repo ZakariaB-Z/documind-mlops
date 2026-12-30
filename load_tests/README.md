@@ -5,6 +5,7 @@ Reproducible multipart upload load tests targeting DocuMind's FastAPI backend (`
 ## Files
 
 - `documind_extract.jmx`: Parameterized Apache JMeter 5.5 test plan (`-Jhost`, `-Jport`, `-Jthreads`, `-Jloops`, `-Jrampup`, `-Jdoc_type`, `-Jsample_file`, `-Jsample_mime`, `-Jresponse_timeout`).
+- `documind_gui.jmx`: JMeter 5.6.3 GUI plan (Thread Group, HTTP Header Manager, HTTP Request, Response Assertion, Summary Report, Aggregate Report). Defaults to 20 users × 10 loops = 200 `POST /extract`, ramp-up 5 s. On CPU this takes about 50 minutes; lower it with `-Jthreads` and `-Jloops`. The header is `Accept`, not `Content-Type`, because JMeter must set the multipart boundary itself.
 - `check_results.py`: Parses JMeter CSV (`.jtl`) output, prints latency/throughput statistics, and exits `0` (`PASS`) or `1` (`FAIL`) against configurable OCR SLA thresholds.
 - Default fixture: `tests/fixtures/sample_receipt.png` (lightweight synthetic French receipt).
 
