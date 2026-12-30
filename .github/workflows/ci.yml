@@ -294,3 +294,54 @@ jobs:
           push_with_retry "${UI_IMG}:sha-${SHORT_SHA}"
           push_with_retry "${UI_IMG}:latest"
           docker logout ghcr.io
+  deploy:
+    name: Deploy to Azure
+    needs: publish-images
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.AZURE_API_NAME != ''
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - name: Compute image tag
+        id: meta
+        run: |
+          echo "tag=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+          echo "owner=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
+
+      - uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy API
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.AZURE_API_NAME }}
+          images: ghcr.io/${{ steps.meta.outputs.owner }}/documind-api:${{ steps.meta.outputs.tag }}
+
+      - name: Deploy UI
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.AZURE_UI_NAME }}
+          images: ghcr.io/${{ steps.meta.outputs.owner }}/documind-ui:${{ steps.meta.outputs.tag }}
+
+      - name: Smoke tests
+        env:
+          API_URL: ${{ vars.AZURE_API_URL }}
+          UI_URL: ${{ vars.AZURE_UI_URL }}
+        run: |
+          # /health says "ok" even without a database or models, so check both.
+          for i in $(seq 1 30); do
+            BODY=$(curl -fsS --max-time 30 "$API_URL/health" || true)
+            echo "$BODY"
+            if echo "$BODY" | jq -e '.database == "ok" and .model_present' >/dev/null 2>&1; then
+              break
+            fi
+            [ "$i" -eq 30 ] && exit 1
+            sleep 10
+          done
+          curl -fsS "$API_URL/metrics" >/dev/null
+          curl -fsS --retry 12 --retry-all-errors --retry-delay 10 "$UI_URL/_stcore/health"
