@@ -152,3 +152,20 @@ def test_jmeter_plan_xml_is_valid_multipart_upload() -> None:
     assert str_props.get("File.paramname") == "file"
     assert str_props.get("HTTPSampler.path") == "/extract?doc_type=${DOC_TYPE}&format=json"
     assert "Assertion.response_code" in text
+
+
+def test_jmeter_gui_plan_has_expected_structure() -> None:
+    # Arrange / Act
+    root = ET.parse(REPO_ROOT / "load_tests" / "documind_gui.jmx").getroot()
+    names = {el.attrib["testname"] for el in root.iter() if "testname" in el.attrib}
+    props = {el.attrib.get("name"): el.text for el in root.iter() if el.tag in {"stringProp", "boolProp"}}
+    listeners = {el.attrib["guiclass"] for el in root.iter("ResultCollector")}
+
+    # Assert
+    assert {"Thread Group", "HTTP Header Manager", "HTTP Request", "Response Assertion"} <= names
+    assert listeners == {"SummaryReport", "StatVisualizer"}
+    assert props["ThreadGroup.num_threads"] == "${__P(threads,20)}"
+    assert props["LoopController.loops"] == "${__P(loops,10)}"
+    assert props["HTTPSampler.DO_MULTIPART_POST"] == "true"
+    # A forced Content-Type would drop the multipart boundary and break the upload.
+    assert props["Header.name"] == "Accept"
